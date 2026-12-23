@@ -105,7 +105,8 @@ local function default_iface()
     iface, iface_checked = nil, now
     for line in io.lines('/proc/net/route') do
       local name, dest = line:match('^(%S+)%s+(%x+)')
-      if dest == '00000000' then iface = name break end
+      -- имя уходит в conky_parse (${downspeedf …}): с $ { } или \ не берём, как и точки монтирования
+      if dest == '00000000' and not name:find('[%$%{%}\\]') then iface = name break end
     end
   end
   return iface
@@ -286,7 +287,7 @@ function M.sample()
   S.net = netinfo()
   S.ip = S.net and S.net.ip or ''
   S.vpn_kind, S.vpn_text = M.vpn(S.net)
-  -- варианты подписи выхода VPN от длинного к короткому: «Veselí nad Moravou, CZ» → город → код страны
+  -- варианты подписи выхода VPN от длинного к короткому: «Frankfurt am Main, DE» → город → код страны
   S.vpn_alts = {S.vpn_text}
   if S.vpn_kind == 'on' then
     if (S.net.city or '') ~= '' then S.vpn_alts[#S.vpn_alts + 1] = S.net.city end
