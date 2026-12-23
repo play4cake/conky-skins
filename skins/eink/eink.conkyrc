@@ -1,0 +1,39 @@
+-- eink.conkyrc — скин «E-ink (электронная бумага)» из conky-skins (2026-12-23), всё рисует eink.lua рядом.
+-- Окно справа сверху, под верхней панелью; ~ в lua_load conky раскрывает сам.
+
+conky.config = {
+  background = false,
+  update_interval = 1,
+  double_buffer = true,
+  no_buffers = true,
+  short_units = true,
+  imlib_cache_size = 0,
+
+  own_window = true,
+  own_window_type = 'normal',
+  own_window_transparent = true,
+  own_window_argb_visual = true,
+  own_window_hints = 'undecorated,below,skip_taskbar,skip_pager,sticky',
+  own_window_class = 'P4CConkyEink',
+  own_window_title = 'P4CConkyEink',
+
+  draw_borders = false,
+  draw_shades = false,
+  draw_outline = false,
+  draw_graph_borders = false,
+  use_xft = true,
+  font = 'DejaVu Sans:size=10',
+
+  minimum_width = 320,
+  maximum_width = 320,
+  minimum_height = 512,
+  alignment = 'top_right',
+  gap_x = 40,
+  gap_y = 56,
+
+  lua_load = '~/.conky/eink/eink.lua',
+  lua_draw_hook_pre = 'eink_main',
+};
+
+conky.text = [[
+]];

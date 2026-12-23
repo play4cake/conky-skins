@@ -1,0 +1,5 @@
+Тема: MX-Comfort-Sysinfo (пакет mx-conky-data-themes, MX Linux)
+Автор: Melber (MX Linux) при участии Ceeslans, версия 20230622
+Источник: https://github.com/MX-Linux/mx-conky-data
+Лицензия: LGPL-3 или новее (debian/copyright пакета mx-conky-data: «Copyright 2017 MX Authors, LGPL (v3 or later)»); тексты — COPYING.LESSER и COPYING
+Изменения: см. шапку mx-comfort-sysinfo.conkyrc
