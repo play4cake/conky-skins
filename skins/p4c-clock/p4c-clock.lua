@@ -152,7 +152,8 @@ local function default_iface()
     iface, iface_checked = nil, now
     for line in io.lines('/proc/net/route') do
       local name, dest = line:match('^(%S+)%s+(%x+)')
-      if dest == '00000000' then iface = name break end
+      -- имя уходит в conky_parse (${downspeedf …}): с $ { } или \ не берём, как и точки монтирования
+      if dest == '00000000' and not name:find('[%$%{%}\\]') then iface = name break end
     end
   end
   return iface
