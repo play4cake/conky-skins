@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="804" viewBox="0 0 1280 804">
+  <!-- What every skin draws, taken from skins/*/*.lua and *.conkyrc -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#9a5be0"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#e2557a"/></linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#9a5be0"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.13"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker>
+    <marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker>
+    <marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker>
+  </defs>
+  <rect width="1280" height="804" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="804" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">Which skin shows what</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">every skin has a clock · GPU data: NVIDIA driver, or temperature only with nouveau, amdgpu, radeon</text>
+<rect x="30" y="104" width="1220" height="680" rx="13" fill="url(#card)" stroke="#4aa8ff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="292" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">CPU</text>
+<text x="376" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">CPU °C</text>
+<text x="460" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">RAM</text>
+<text x="544" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">GPU</text>
+<text x="628" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">Disks</text>
+<text x="712" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">Net speed</text>
+<text x="796" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">Net graph</text>
+<text x="880" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">IP · VPN</text>
+<text x="964" y="128" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c8bdf2">Uptime</text>
+<text x="1024" y="128" font-size="12.5" font-weight="bold" fill="#c8bdf2">Also</text>
+<rect x="40" y="140" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="160" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">ubuntu</text>
+<circle cx="292" cy="155" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="155" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="155" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="155" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="155" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="155" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="155" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="155" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="155" r="6.5" fill="#ffe08a"/>
+<text x="54" y="190" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">gnome</text>
+<circle cx="292" cy="185" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="185" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="185" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="185" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="185" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="185" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="185" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="185" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="185" r="2" fill="#5b4f96"/>
+<rect x="40" y="200" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="220" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">steamdeck</text>
+<circle cx="292" cy="215" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="215" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="215" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="215" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="215" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="215" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="215" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="215" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="215" r="2" fill="#5b4f96"/>
+<text x="54" y="250" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">p4c-clock</text>
+<circle cx="292" cy="245" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="245" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="245" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="245" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="245" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="245" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="245" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="245" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="245" r="2" fill="#5b4f96"/>
+<text x="1024" y="250" font-size="12.5" fill="#c8bdf2">digital and analogue clock</text>
+<rect x="40" y="260" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="280" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">neon</text>
+<circle cx="292" cy="275" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="275" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="275" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="275" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="275" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="275" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="275" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="275" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="275" r="6.5" fill="#ffe08a"/>
+<text x="54" y="310" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">eink</text>
+<circle cx="292" cy="305" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="305" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="305" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="305" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="305" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="305" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="305" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="305" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="305" r="2" fill="#5b4f96"/>
+<rect x="40" y="320" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="340" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">crt</text>
+<circle cx="292" cy="335" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="335" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="335" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="335" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="335" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="335" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="335" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="335" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="335" r="2" fill="#5b4f96"/>
+<text x="54" y="370" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">macos</text>
+<circle cx="292" cy="365" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="365" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="365" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="365" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="365" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="365" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="365" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="365" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="365" r="6.5" fill="#ffe08a"/>
+<text x="1024" y="370" font-size="12.5" fill="#c8bdf2">analogue clock, calendar</text>
+<rect x="40" y="380" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="400" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">metro</text>
+<circle cx="292" cy="395" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="395" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="395" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="395" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="395" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="395" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="395" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="395" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="395" r="6.5" fill="#ffe08a"/>
+<text x="1024" y="400" font-size="12.5" fill="#c8bdf2">OS, kernel, CPU model</text>
+<text x="54" y="430" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">report</text>
+<circle cx="292" cy="425" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="425" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="425" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="425" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="425" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="425" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="425" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="425" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="425" r="6.5" fill="#ffe08a"/>
+<text x="1024" y="430" font-size="12.5" fill="#c8bdf2">top 5 processes, OS, kernel</text>
+<rect x="40" y="440" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="460" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">glass</text>
+<circle cx="292" cy="455" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="455" r="2" fill="#5b4f96"/>
+<circle cx="460" cy="455" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="455" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="455" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="455" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="455" r="6.5" fill="#26A5E4"/>
+<circle cx="880" cy="455" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="455" r="2" fill="#5b4f96"/>
+<text x="54" y="490" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">receiver</text>
+<circle cx="292" cy="485" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="485" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="485" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="485" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="485" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="485" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="485" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="485" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="485" r="2" fill="#5b4f96"/>
+<text x="1024" y="490" font-size="12.5" fill="#c8bdf2">VU meters, tuner scale</text>
+<rect x="40" y="500" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="520" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">dash</text>
+<circle cx="292" cy="515" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="515" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="515" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="515" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="515" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="515" r="6.5" fill="#26A5E4"/>
+<circle cx="796" cy="515" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="515" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="515" r="6.5" fill="#ffe08a"/>
+<text x="1024" y="520" font-size="12.5" fill="#c8bdf2">dials, disk as fuel gauge</text>
+<text x="54" y="550" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">horizon</text>
+<circle cx="292" cy="545" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="545" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="545" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="545" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="545" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="545" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="545" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="545" r="6.5" fill="#7cf0e0"/>
+<circle cx="964" cy="545" r="2" fill="#5b4f96"/>
+<text x="1024" y="550" font-size="12.5" fill="#c8bdf2">wide strip</text>
+<rect x="40" y="560" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="580" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">mx-comfort-sysinfo</text>
+<circle cx="292" cy="575" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="575" r="6.5" fill="#ff6f7d"/>
+<circle cx="460" cy="575" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="575" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="575" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="575" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="575" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="575" r="2" fill="#5b4f96"/>
+<circle cx="964" cy="575" r="6.5" fill="#ffe08a"/>
+<text x="1024" y="580" font-size="12.5" fill="#c8bdf2">LGPL-3+</text>
+<text x="54" y="610" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">duo</text>
+<circle cx="292" cy="605" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="605" r="2" fill="#5b4f96"/>
+<circle cx="460" cy="605" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="605" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="605" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="605" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="605" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="605" r="2" fill="#5b4f96"/>
+<circle cx="964" cy="605" r="2" fill="#5b4f96"/>
+<text x="1024" y="610" font-size="12.5" fill="#c8bdf2">big clock</text>
+<rect x="40" y="620" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="640" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">ink</text>
+<circle cx="292" cy="635" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="635" r="2" fill="#5b4f96"/>
+<circle cx="460" cy="635" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="635" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="635" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="635" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="635" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="635" r="2" fill="#5b4f96"/>
+<circle cx="964" cy="635" r="2" fill="#5b4f96"/>
+<text x="1024" y="640" font-size="12.5" fill="#c8bdf2">handwritten clock</text>
+<text x="54" y="670" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">deco</text>
+<circle cx="292" cy="665" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="665" r="2" fill="#5b4f96"/>
+<circle cx="460" cy="665" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="665" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="665" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="665" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="665" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="665" r="2" fill="#5b4f96"/>
+<circle cx="964" cy="665" r="2" fill="#5b4f96"/>
+<text x="1024" y="670" font-size="12.5" fill="#c8bdf2">big clock</text>
+<rect x="40" y="680" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="700" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">tall</text>
+<circle cx="292" cy="695" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="695" r="2" fill="#5b4f96"/>
+<circle cx="460" cy="695" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="695" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="695" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="695" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="695" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="695" r="2" fill="#5b4f96"/>
+<circle cx="964" cy="695" r="2" fill="#5b4f96"/>
+<text x="1024" y="700" font-size="12.5" fill="#c8bdf2">tall digits</text>
+<text x="54" y="730" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">smooth</text>
+<circle cx="292" cy="725" r="6.5" fill="#7cc4ff"/>
+<circle cx="376" cy="725" r="2" fill="#5b4f96"/>
+<circle cx="460" cy="725" r="6.5" fill="#c49bff"/>
+<circle cx="544" cy="725" r="6.5" fill="#5ee6a0"/>
+<circle cx="628" cy="725" r="6.5" fill="#ffb84d"/>
+<circle cx="712" cy="725" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="725" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="725" r="2" fill="#5b4f96"/>
+<circle cx="964" cy="725" r="2" fill="#5b4f96"/>
+<text x="1024" y="730" font-size="12.5" fill="#c8bdf2">kernel version</text>
+<rect x="40" y="740" width="1200" height="30" rx="6" fill="#3a3170" opacity="0.38"/>
+<text x="54" y="760" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffffff">mx-modulus-clock</text>
+<circle cx="292" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="376" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="460" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="544" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="628" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="712" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="796" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="880" cy="755" r="2" fill="#5b4f96"/>
+<circle cx="964" cy="755" r="2" fill="#5b4f96"/>
+<text x="1024" y="760" font-size="12.5" fill="#c8bdf2">clock only, LGPL-3+</text>
+  </g>
+</svg>

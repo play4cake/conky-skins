@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="406" viewBox="0 0 980 406">
+  <!-- Animated terminal: output as printed by install.sh (in Russian), the home folder is shortened to ~. With prefers-reduced-motion everything is shown at once -->
+  <style>
+    .s { animation-duration: 14s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; animation-fill-mode: both; }
+    .s1 { animation-name: k1; } @keyframes k1 { 0% { opacity: 0; } 3% { opacity: 1; } 97% { opacity: 0; } }
+    .s2 { animation-name: k2; } @keyframes k2 { 0% { opacity: 0; } 10% { opacity: 1; } 97% { opacity: 0; } }
+    .s3 { animation-name: k3; } @keyframes k3 { 0% { opacity: 0; } 26% { opacity: 1; } 97% { opacity: 0; } }
+    .s4 { animation-name: k4; } @keyframes k4 { 0% { opacity: 0; } 34% { opacity: 1; } 97% { opacity: 0; } }
+    .s5 { animation-name: k5; } @keyframes k5 { 0% { opacity: 0; } 38% { opacity: 1; } 97% { opacity: 0; } }
+    .s6 { animation-name: k6; } @keyframes k6 { 0% { opacity: 0; } 54% { opacity: 1; } 97% { opacity: 0; } }
+    .s7 { animation-name: k7; } @keyframes k7 { 0% { opacity: 0; } 60% { opacity: 1; } 97% { opacity: 0; } }
+    .s8 { animation-name: k8; } @keyframes k8 { 0% { opacity: 0; } 70% { opacity: 1; } 97% { opacity: 0; } }
+    .s9 { animation-name: k9; } @keyframes k9 { 0% { opacity: 0; } 77% { opacity: 1; } 97% { opacity: 0; } }
+    .s10 { animation-name: k10; } @keyframes k10 { 0% { opacity: 0; } 85% { opacity: 1; } 97% { opacity: 0; } }
+    .s11 { animation-name: k11; } @keyframes k11 { 0% { opacity: 0; } 90% { opacity: 1; } 97% { opacity: 0; } }
+    .blink { animation: blink 1s steps(1, end) infinite; }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .s, .blink { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="1" stop-color="#1d1740"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect width="980" height="406" rx="16" fill="url(#bg)"/>
+  <rect x="12" y="12" width="956" height="382" rx="12" fill="#0d0b1c" stroke="#3a3170" filter="url(#sh)"/>
+  <path d="M12 24 A12 12 0 0 1 24 12 H956 A12 12 0 0 1 968 24 V46 H12 Z" fill="url(#bar)"/>
+  <circle cx="34" cy="29" r="6" fill="#ff6f7d"/><circle cx="54" cy="29" r="6" fill="#ffb84d"/><circle cx="74" cy="29" r="6" fill="#5ee6a0"/>
+  <text x="490" y="34" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#c8bdf2" text-anchor="middle">desktop — conky-skins: list, install, stop</text>
+  <g font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="13" fill="#e6e1ff">
+    <g class="s s1">
+      <text x="26" y="74" xml:space="preserve"><tspan fill="#5ee6a0">$ </tspan>./install.sh</text>
+    </g>
+    <g class="s s2">
+      <text x="26" y="93" xml:space="preserve">использование: ./install.sh &lt;скин&gt; [--no-start | --stop]</text>
+      <text x="26" y="112" xml:space="preserve">скины: <tspan fill="#7cc4ff">crt dash deco duo eink glass gnome horizon ink macos metro mx-comfort-sysinfo mx-modulus-clock</tspan></text>
+      <text x="26" y="131" xml:space="preserve"><tspan fill="#7cc4ff">neon p4c-clock receiver report smooth steamdeck tall ubuntu</tspan></text>
+    </g>
+    <g class="s s3">
+      <text x="26" y="160" xml:space="preserve"><tspan fill="#5ee6a0">$ </tspan>./install.sh neon</text>
+    </g>
+    <g class="s s4">
+      <text x="26" y="179" xml:space="preserve">скопировано в ~/.conky/neon</text>
+    </g>
+    <g class="s s5">
+      <text x="26" y="198" xml:space="preserve"><tspan fill="#5ee6a0">запущен: </tspan>conky -c ~/.conky/neon/neon.conkyrc</text>
+      <text x="26" y="217" xml:space="preserve">для автозапуска добавьте команду: conky -c ~/.conky/neon/neon.conkyrc</text>
+    </g>
+    <g class="s s6">
+      <text x="26" y="246" xml:space="preserve"><tspan fill="#5ee6a0">$ </tspan>./install.sh neon --stop</text>
+    </g>
+    <g class="s s7">
+      <text x="26" y="265" xml:space="preserve"><tspan fill="#ffb84d">остановлен: </tspan>neon</text>
+    </g>
+    <g class="s s8">
+      <text x="26" y="294" xml:space="preserve"><tspan fill="#5ee6a0">$ </tspan>./install.sh receiver --no-start</text>
+    </g>
+    <g class="s s9">
+      <text x="26" y="313" xml:space="preserve">скопировано в ~/.conky/receiver</text>
+      <text x="26" y="332" xml:space="preserve">для автозапуска добавьте команду: conky -c ~/.conky/receiver/receiver.conkyrc</text>
+    </g>
+    <g class="s s10">
+      <text x="26" y="361" xml:space="preserve"><tspan fill="#5ee6a0">$ </tspan>P4C_CONKY_DEMO=1 conky -c ~/.conky/receiver/receiver.conkyrc<tspan fill="#7a6fb0">  # demo mode</tspan></text>
+    </g>
+    <g class="s s11"><text x="26" y="380" fill="#5ee6a0">$</text><rect class="blink" x="42" y="369" width="8" height="15" fill="#e6e1ff"/></g>
+  </g>
+</svg>

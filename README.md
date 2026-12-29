@@ -1,10 +1,29 @@
+<p align="center"><img src="docs/banner.png" alt="conky-skins: desktop widgets drawn with Lua and cairo; real previews of neon, receiver, deco and horizon" width="100%"></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/conky-skins?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
+  <img src="docs/badges/skins.svg" alt="21 skins">
+  <img src="docs/badges/conky.svg" alt="Conky">
+  <img src="docs/badges/lua-cairo.svg" alt="Lua and cairo">
+  <img src="docs/badges/x11-window.svg" alt="X11 window">
+  <img src="docs/badges/no-root.svg" alt="No root needed">
+</p>
+
+<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a> · <a href="#previews">🖼️ Previews · Превью</a></p>
+
+<a id="russian"></a>
+
 # conky-skins
 
 Скины [Conky](https://github.com/brndnmtthws/conky): 19 своих (Lua + cairo) и 2 темы MX Linux.
-Почти все показывают часы, процессор, память, видеокарту, сеть, внешний IP, состояние VPN
-и свободное место на дисках. Один conky занимает 12–30 МБ памяти (RSS).
+Почти все показывают часы, процессор, память, видеокарту и свободное место на дисках,
+многие — ещё сеть, внешний IP и состояние VPN. Один conky занимает 12–30 МБ памяти (RSS).
 
 ![все скины](previews/all.png)
+
+**Какой скин что показывает** (часы есть у всех):
+
+<p align="center"><img src="docs/which-skin.png" alt="Таблица: какие скины показывают процессор, его температуру, память, видеокарту, диски, скорость и график сети, IP и VPN, время работы" width="100%"></p>
 
 ## Свои скины (MIT)
 
@@ -50,6 +69,7 @@ LGPL v3 or later»). Переименованы в `mx-*` и подогнаны:
 | `mx-comfort-sysinfo` | MX-Comfort-Sysinfo | Melber (MX Linux), при участии Ceeslans |
 | `mx-modulus-clock` | MX-Modulus-Clock | asqwerth (MX Art Team), скрипт часов `clock_conky_110.lua` — damo (BunsenLabs) |
 
+<a id="previews"></a>
 ## Превью
 
 Сняты в демо-режиме на ровном фоне `#3b4046`, только окно скина.
@@ -82,10 +102,14 @@ LGPL v3 or later»). Переименованы в `mx-*` и подогнаны:
 ./install.sh neon --stop
 ```
 
+<p align="center"><img src="docs/terminal-install.svg" alt="Терминал: список скинов, установка и запуск neon, остановка, установка receiver без запуска, демо-режим" width="90%"></p>
+
 Автозапуск скрипт не настраивает: добавьте команду `conky -c ~/.conky/<скин>/<скин>.conkyrc`
 в автозапуск сеанса. Окно встаёт справа сверху (`gap_x 40`, `gap_y 56`), размеры — в `<скин>.conkyrc`.
 
 ## Данные (свои скины)
+
+<p align="center"><img src="docs/how-it-works.png" alt="Как устроен скин: переменные Conky, /proc, hwmon, nvidia-smi, lspci и файл p4c-netinfo, общий модуль p4c-data.lua, рисование через cairo, окно справа сверху" width="100%"></p>
 
 - ЦП, частота, сеть, диски — переменные Conky; память — `/proc/meminfo`; температуры — `/sys/class/hwmon`
   (coretemp, k10temp, zenpower, nouveau, amdgpu, radeon).
@@ -128,9 +152,21 @@ P4C_CONKY_DEMO=1 conky -c ~/.conky/receiver/receiver.conkyrc
 
 ---
 
+<a id="english"></a>
 ## English
 
 Conky skins: 19 original Lua + cairo skins (MIT) and 2 MX Linux themes (LGPL-3+).
+
+| | |
+|---|---|
+| 📊 What they show | almost all: clock, CPU, memory, GPU and disks; many also network, public IP and VPN state |
+| 🪶 Cost | one conky process per skin, 12–30 MB of memory (RSS), one frame a second |
+| 🔤 Labels | in Russian |
+| 🚀 Install | one command, into `~/.conky/<skin>/`, no root |
+
+All of them on one picture: [`previews/all.png`](previews/all.png), one by one: [previews](#previews). Every skin has a clock, the rest is here:
+
+<p align="center"><img src="docs/which-skin.png" alt="Table: which skins show CPU, CPU temperature, RAM, GPU, disks, network speed and graph, IP and VPN, uptime" width="100%"></p>
 
 Original skins: `ubuntu` (Yaru-dark), `gnome` (libadwaita), `steamdeck` (SteamOS overlay), `receiver` (hi-fi receiver
 front panel), `p4c-clock` (Tokyo Night), `neon` (cyberpunk), `eink` (e-paper), `crt` (retro terminal), `glass`
@@ -144,6 +180,10 @@ adapted: auto-detected network interface, NVIDIA via `nvidia-smi`, Russian label
 
 Install: `./install.sh <skin>` copies the skin into `~/.conky/<skin>/` and starts it (no root; `--no-start`, `--stop`).
 Requires `conky-all` (Conky built with Lua and cairo).
+
+<p align="center"><img src="docs/terminal-install.svg" alt="Terminal: list of the skins, install and start neon, stop it, install receiver without starting, demo mode (the script prints in Russian)" width="90%"></p>
+
+<p align="center"><img src="docs/how-it-works.png" alt="How a skin works: Conky variables, /proc, hwmon, nvidia-smi, lspci and the p4c-netinfo file, the common p4c-data.lua module, cairo drawing, a window at the top right" width="100%"></p>
 
 Data sources: Conky variables, `/proc`, `/sys/class/hwmon`, `nvidia-smi` every 5 s (NVIDIA only), `lspci` once.
 Public IP / VPN come from `$XDG_RUNTIME_DIR/p4c-netinfo` (`key=value`: `ip`, `vpn=on|off`, `exit`, `city`, `cc`, `updated=HH:MM`),
