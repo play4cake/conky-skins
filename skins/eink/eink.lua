@@ -1,7 +1,11 @@
--- eink.lua — скин Conky «E-ink» (минимализм электронной бумаги), 2026-12-23.
--- Бумажная карточка #f3efe6, только чёрная «краска», шрифт с засечками P052 (свободный клон
--- Palatino из URW base35) для часов и подписей, Nimbus Sans для цифр, штрихованные полосы
--- вместо заливки, внизу «обновлено ЧЧ:ММ», как у e-ink табличек. Данные — p4c-data.lua рядом.
+-- EN: eink.lua: the Conky skin "E-ink" (electronic paper minimalism), 2026-12-23.
+--   A paper card #f3efe6, only black "ink", the serif font P052 (a free clone of
+--   Palatino from URW base35) for the clock and labels, Nimbus Sans for numbers, hatched bars
+--   instead of a fill, "updated HH:MM" at the bottom, as on e-ink signs. Data: p4c-data.lua next to it.
+-- RU: eink.lua: скин Conky «E-ink» (минимализм электронной бумаги), 2026-12-23.
+--   Бумажная карточка #f3efe6, только чёрная «краска», шрифт с засечками P052 (свободный клон
+--   Palatino из URW base35) для часов и подписей, Nimbus Sans для цифр, штрихованные полосы
+--   вместо заливки, внизу «обновлено ЧЧ:ММ», как у e-ink табличек. Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -20,7 +24,8 @@ local function hair(cr, w, y)
   cairo_fill(cr)
 end
 
--- штрихованная полоса: тонкая рамка, заполненная часть — косые линии через 3 px
+-- EN: a hatched bar: a thin frame, the filled part is slanted lines every 3 px
+-- RU: штрихованная полоса: тонкая рамка, заполненная часть из косых линий через 3 px
 local function hatch(cr, x, y, w, h, p)
   cairo_rectangle(cr, x + 0.5, y + 0.5, w - 1, h - 1)
   M.rgba(cr, C.ink, 0.55)
@@ -55,7 +60,8 @@ function conky_eink_main()
   local nd = #S.disks
   local H = 360 + 36 * (nd - 1) + 44
 
-  -- бумага: почти непрозрачная, тонкая тень снизу
+  -- EN: paper: almost opaque, a thin shadow at the bottom
+  -- RU: бумага: почти непрозрачная, тонкая тень снизу
   M.rounded(cr, 2, 4, w - 4, H - 4, 4)
   cairo_set_source_rgba(cr, 0, 0, 0, 0.18)
   cairo_fill(cr)
@@ -63,11 +69,13 @@ function conky_eink_main()
   M.rgba(cr, C.paper, 0.98)
   cairo_fill(cr)
 
-  -- шапка: день недели заглавными, дата справа
+  -- EN: header: the weekday in capitals, the date on the right
+  -- RU: шапка: день недели заглавными, дата справа
   T(cr, M.upper(M.DAYS[S.t.wday]), P, 32, 10.5, C.grey, nil, FN, true, 2.2)
   T(cr, S.t.day .. ' ' .. M.MONTHS[S.t.month] .. ' ' .. S.t.year, w - P, 32, 12, C.grey, 'r')
 
-  -- часы: крупные цифры с засечками, секунды мелко и светло
+  -- EN: clock: large serif digits, the seconds small and light
+  -- RU: часы: крупные цифры с засечками, секунды мелко и светло
   local wt = T(cr, os.date('%H:%M'), P - 2, 100, 74)
   T(cr, os.date('%S'), P + wt + 4, 100, 20, C.light)
   hair(cr, w, 118)
@@ -81,7 +89,8 @@ function conky_eink_main()
   row(cr, w, y + 72, S.gpu, (S.gt and string.format('%d °C', math.floor(S.gt + 0.5)) or '—') ..
     (S.gu and string.format('  ·  %d %%', S.gu) or ''), S.gu or 0)
 
-  -- сеть: тонкий график (приём сплошной, отдача пунктиром)
+  -- EN: network: a thin graph (download is solid, upload is dashed)
+  -- RU: сеть: тонкий график (приём сплошной, отдача пунктиром)
   y = 266
   T(cr, 'Сеть', P, y, 14)
   local wu = M.arrow_text(cr, '↑', M.speed(S.up), w - P, y, {f = FN, s = 12, c = C.grey})
@@ -104,7 +113,7 @@ function conky_eink_main()
     cairo_set_dash(cr, {}, 0, 0)
   end
 
-  -- IP и VPN
+  -- --- IP and VPN · IP и VPN ---
   y = 328
   local wi = T(cr, 'IP', P, y, 12.5, C.grey, nil, FN)
   local wip = T(cr, S.ip ~= '' and S.ip or 'нет связи', P + wi + 8, y, 12.5, C.ink, nil, FN)
@@ -114,7 +123,7 @@ function conky_eink_main()
   T(cr, vs, w - P, y, 13, k == 'on' and C.ink or C.grey, 'r')
   hair(cr, w, 340)
 
-  -- диски
+  -- --- disks · диски ---
   for i, d in ipairs(S.disks) do
     local yy = 364 + 36 * (i - 1)
     T(cr, d.label, P, yy, 13.5)

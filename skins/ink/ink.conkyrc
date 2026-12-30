@@ -1,5 +1,7 @@
--- ink.conkyrc — скин «Чернила» из conky-skins (2026-12-23), всё рисует ink.lua рядом.
--- Окно справа сверху, под верхней панелью; ~ в lua_load conky раскрывает сам.
+-- EN: ink.conkyrc: the "Ink" skin from conky-skins (2026-12-23), everything is drawn by ink.lua next to it.
+--   The window is at the top right, below the top panel; conky expands ~ in lua_load itself.
+-- RU: ink.conkyrc: скин «Чернила» из conky-skins (2026-12-23), всё рисует ink.lua рядом.
+--   Окно справа сверху, под верхней панелью; ~ в lua_load conky раскрывает сам.
 
 conky.config = {
   background = false,

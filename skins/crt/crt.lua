@@ -1,14 +1,18 @@
--- crt.lua — скин Conky «CRT-терминал», 2026-12-23.
--- Зелёный люминофор на чёрном экране в пластиковой рамке: строки-развёртки, затемнение к краям,
--- свечение букв, всё как сеанс в терминале — date, p4c-top, df, мигающий курсор.
--- Шкалы и график сети — символами █ ░ ▁▂▃▄▅▆▇█. Шрифт DejaVu Sans Mono. Данные — p4c-data.lua.
+-- EN: crt.lua: the Conky skin "CRT terminal", 2026-12-23.
+--   Green phosphor on a black screen in a plastic bezel: scan lines, darker edges,
+--   glowing letters, all laid out as a terminal session: date, p4c-top, df, a blinking cursor.
+--   Bars and the network graph are made of the characters █ ░ ▁▂▃▄▅▆▇█. Font DejaVu Sans Mono. Data: p4c-data.lua.
+-- RU: crt.lua: скин Conky «CRT-терминал», 2026-12-23.
+--   Зелёный люминофор на чёрном экране в пластиковой рамке: строки-развёртки, затемнение к краям,
+--   свечение букв, всё как сеанс в терминале: date, p4c-top, df, мигающий курсор.
+--   Шкалы и график сети символами █ ░ ▁▂▃▄▅▆▇█. Шрифт DejaVu Sans Mono. Данные: p4c-data.lua.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
 
 local F = 'DejaVu Sans Mono'
-local SZ, LH = 12.5, 19        -- размер шрифта и шаг строк
-local X0 = 26                   -- левый край текста на «экране»
+local SZ, LH = 12.5, 19        -- font size and line step · размер шрифта и шаг строк
+local X0 = 26                   -- left edge of the text on the "screen" · левый край текста на «экране»
 local C = {
   bezel = M.hex('#1b1d1b'), screen = M.hex('#020d05'), ph = M.hex('#3dff7a'),
   dim = M.hex('#1f9e4a'), hot = M.hex('#ffd23d'), red = M.hex('#ff5f4a'),
@@ -18,7 +22,8 @@ local function L(cr, s, x, y, c, size, al)
   return M.glow(cr, s, x, y, {f = F, s = size or SZ, c = c or C.ph, al = al, gw = 3.5, gc = c or C.ph})
 end
 
--- шкала из 16 символов: █ занято, ░ свободно
+-- EN: a bar of 16 characters: █ used, ░ free
+-- RU: шкала из 16 символов: █ занято, ░ свободно
 local function bar(p, n)
   n = n or 16
   local k = math.floor(math.max(0, math.min(100, p or 0)) / 100 * n + 0.5)
@@ -35,13 +40,13 @@ local function spark(t, n, m)
   return string.rep(' ', n - #out) .. table.concat(out)
 end
 
-local function pad(s, n)   -- дополнить пробелами до n символов (UTF-8)
+local function pad(s, n)   -- pad with spaces to n characters (UTF-8) · дополнить пробелами до n символов (UTF-8)
   local len = utf8.len(s) or #s
   return len < n and s .. string.rep(' ', n - len) or s
 end
 
 local function screen(cr, w, h)
-  -- рамка монитора
+  -- --- monitor bezel · рамка монитора ---
   M.rounded(cr, 0.5, 0.5, w - 1, h - 1, 20)
   local g = cairo_pattern_create_linear(0, 0, 0, h)
   cairo_pattern_add_color_stop_rgba(g, 0, 0.17, 0.18, 0.17, 0.97)
@@ -49,14 +54,15 @@ local function screen(cr, w, h)
   cairo_set_source(cr, g)
   cairo_fill(cr)
   cairo_pattern_destroy(g)
-  -- экран
+  -- --- screen · экран ---
   M.rounded(cr, 10, 10, w - 20, h - 20, 16)
   M.rgba(cr, C.screen, 1)
   cairo_fill(cr)
   cairo_save(cr)
   M.rounded(cr, 10, 10, w - 20, h - 20, 16)
   cairo_clip(cr)
-  -- лёгкое зелёное свечение в центре и затемнение к краям
+  -- EN: a faint green glow in the centre and darkening towards the edges
+  -- RU: лёгкое зелёное свечение в центре и затемнение к краям
   g = cairo_pattern_create_radial(w / 2, h / 2, 10, w / 2, h / 2, math.max(w, h) * 0.7)
   cairo_pattern_add_color_stop_rgba(g, 0, 0.10, 0.35, 0.16, 0.22)
   cairo_pattern_add_color_stop_rgba(g, 0.6, 0, 0.05, 0.02, 0)
@@ -78,7 +84,7 @@ local function scanlines(cr, w, h)
   end
   cairo_set_source_rgba(cr, 0, 0, 0, 0.30)
   cairo_stroke(cr)
-  -- блик стекла сверху
+  -- --- glass highlight at the top · блик стекла сверху ---
   local g = cairo_pattern_create_linear(0, 10, 0, h * 0.35)
   cairo_pattern_add_color_stop_rgba(g, 0, 1, 1, 1, 0.06)
   cairo_pattern_add_color_stop_rgba(g, 1, 1, 1, 1, 0)
@@ -124,7 +130,9 @@ function conky_crt_main()
   y = y + LH
   local k = S.vpn_kind
   local vpn = k == 'check' and 'VPN: ...' or 'VPN: OFF'
-  if k == 'on' then   -- самая длинная подпись выхода, что влезает в 16 знаков
+  -- EN: the longest exit label that fits into 16 characters
+  -- RU: самая длинная подпись выхода, что влезает в 16 знаков
+  if k == 'on' then
     local a = S.vpn_alts[#S.vpn_alts]
     for _, v in ipairs(S.vpn_alts) do
       if (utf8.len(v) or 99) <= 16 then a = v break end

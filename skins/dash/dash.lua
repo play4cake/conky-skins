@@ -1,8 +1,13 @@
--- dash.lua — скин Conky «Приборная панель» (как щиток автомобиля), 2026-12-23.
--- Слева «тахометр» — загрузка ЦП (шкала 0–10 ×10 %, красная зона), внутри — указатель
--- температуры ЦП. Справа «спидометр» — приём сети в МБ/с (корневая шкала до 100), внутри —
--- «бензобак» свободного места на доп. диске. В центре — ЖК-экран с часами и контрольные лампы.
--- Шрифты Ubuntu Condensed и Ubuntu Mono. Данные — p4c-data.lua рядом.
+-- EN: dash.lua: the Conky skin "Dashboard" (like the instrument panel of a car), 2026-12-23.
+--   On the left a "tachometer": CPU load (scale 0–10 ×10 %, red zone), inside it a CPU temperature
+--   gauge. On the right a "speedometer": network download in MB/s (square root scale up to 100), inside it
+--   a "fuel gauge" of the free space on the additional disk. In the centre an LCD with a clock, and warning lamps.
+--   Fonts Ubuntu Condensed and Ubuntu Mono. Data: p4c-data.lua next to it.
+-- RU: dash.lua: скин Conky «Приборная панель» (как щиток автомобиля), 2026-12-23.
+--   Слева «тахометр»: загрузка ЦП (шкала 0–10 ×10 %, красная зона), внутри указатель
+--   температуры ЦП. Справа «спидометр»: приём сети в МБ/с (корневая шкала до 100), внутри
+--   «бензобак» свободного места на доп. диске. В центре ЖК-экран с часами и контрольные лампы.
+--   Шрифты Ubuntu Condensed и Ubuntu Mono. Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -39,7 +44,8 @@ end
 
 local function ang(f) return A0 + SWEEP * math.max(0, math.min(1, f)) end
 
--- стрелка со свечением от центра
+-- EN: a glowing needle from the centre
+-- RU: стрелка со свечением от центра
 local function needle(cr, cx, cy, a, len, tail, c)
   local dx, dy = math.cos(a), math.sin(a)
   cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND)
@@ -60,9 +66,11 @@ local function needle(cr, cx, cy, a, len, tail, c)
   cairo_pattern_destroy(g)
 end
 
--- круглый прибор: marks = { {доля, подпись}, … }, red — доля начала красной зоны
+-- EN: a round gauge: marks = { {fraction, label}, … }, red is the fraction where the red zone starts
+-- RU: круглый прибор: marks = { {доля, подпись}, … }, red: доля начала красной зоны
 local function gauge(cr, cx, cy, R, f, marks, minor, red, title)
-  -- корпус: тёмный колодец с подсвеченным ободом
+  -- EN: body: a dark well with a lit rim
+  -- RU: корпус: тёмный колодец с подсвеченным ободом
   local g = cairo_pattern_create_radial(cx, cy, R * 0.2, cx, cy, R + 6)
   cairo_pattern_add_color_stop_rgba(g, 0, 0.07, 0.08, 0.10, 1)
   cairo_pattern_add_color_stop_rgba(g, 0.92, 0.02, 0.02, 0.03, 1)
@@ -75,7 +83,8 @@ local function gauge(cr, cx, cy, R, f, marks, minor, red, title)
   M.rgba(cr, C.ring)
   cairo_arc(cr, cx, cy, R + 5, 0, 2 * math.pi)
   cairo_stroke(cr)
-  -- подсветка пройденной части шкалы
+  -- EN: highlight of the passed part of the scale
+  -- RU: подсветка пройденной части шкалы
   cairo_set_line_width(cr, 6)
   M.rgba(cr, C.needle, 0.22)
   cairo_arc(cr, cx, cy, R - 4, A0, ang(f))
@@ -86,7 +95,7 @@ local function gauge(cr, cx, cy, R, f, marks, minor, red, title)
     cairo_arc(cr, cx, cy, R - 4, ang(red), ang(1))
     cairo_stroke(cr)
   end
-  -- мелкие риски
+  -- --- small ticks · мелкие риски ---
   for i = 0, minor do
     local a = ang(i / minor)
     cairo_set_line_width(cr, 1)
@@ -95,7 +104,7 @@ local function gauge(cr, cx, cy, R, f, marks, minor, red, title)
     cairo_line_to(cr, cx + (R - 14) * math.cos(a), cy + (R - 14) * math.sin(a))
     cairo_stroke(cr)
   end
-  -- крупные риски и цифры
+  -- --- large ticks and digits · крупные риски и цифры ---
   for _, m in ipairs(marks) do
     local a = ang(m[1])
     cairo_set_line_width(cr, 2.4)
@@ -109,9 +118,12 @@ local function gauge(cr, cx, cy, R, f, marks, minor, red, title)
   T(cr, title, cx, cy - R * 0.36, 12, C.dim, 'c', true)
 end
 
--- малый указатель внизу прибора (температура, топливо): дуга 70°, две подписи по краям
+-- EN: a small gauge at the bottom of a dial (temperature, fuel): a 70° arc, two labels at the ends
+-- RU: малый указатель внизу прибора (температура, топливо): дуга 70°, две подписи по краям
 local function mini(cr, cx, cy, r, f, left, right, c1, c2)
-  local a1, a2 = math.rad(55), math.rad(125)   -- снизу, по часовой стрелке справа налево
+  -- EN: at the bottom, clockwise from right to left
+  -- RU: снизу, по часовой стрелке справа налево
+  local a1, a2 = math.rad(55), math.rad(125)
   cairo_set_line_width(cr, 4)
   for i = 0, 9 do
     local k = i / 10
@@ -130,7 +142,8 @@ local function mini(cr, cx, cy, r, f, left, right, c1, c2)
   cairo_stroke(cr)
 end
 
--- контрольная лампа: скруглённый прямоугольник с подписью, горит — цветной со свечением
+-- EN: a warning lamp: a rounded rectangle with a label; when on, it is coloured and glows
+-- RU: контрольная лампа: скруглённый прямоугольник с подписью; когда горит, цветная со свечением
 local function lamp(cr, x, y, s, on, c)
   M.font(cr, FC, 11, true)
   local w = M.text_w(cr, s) + 14
@@ -157,7 +170,7 @@ function conky_dash_main()
   hood(cr, w, h)
   local R, cy = 112, 150
 
-  -- тахометр: ЦП
+  -- --- tachometer: CPU · тахометр: ЦП ---
   local lx = 150
   local tm = {}
   for i = 0, 10 do tm[#tm + 1] = {i / 10, tostring(i)} end
@@ -167,7 +180,8 @@ function conky_dash_main()
   mini(cr, lx, cy, R - 30, ((S.ctemp or 40) - 30) / 60, 'C', 'H', C.blue, C.red)
   needle(cr, lx, cy, ang(S.cpu / 100), R - 16, 18, C.needle)
 
-  -- спидометр: приём сети, корневая шкала до 100 МБ/с
+  -- EN: speedometer: network download, square root scale up to 100 MB/s
+  -- RU: спидометр: приём сети, корневая шкала до 100 МБ/с
   local rx = w - 150
   local mb = S.down / 1024
   local sm = {}
@@ -180,7 +194,7 @@ function conky_dash_main()
   mini(cr, rx, cy, R - 30, extra and (100 - extra.used) / 100 or 0, 'E', 'F', C.red, C.green)
   needle(cr, rx, cy, ang(math.sqrt(math.min(mb, 100) / 100)), R - 16, 18, C.needle)
 
-  -- ЖК-экран в центре
+  -- --- LCD in the centre · ЖК-экран в центре ---
   local lw, lh = 150, 132
   local x0, y0 = (w - lw) / 2, 46
   M.rounded(cr, x0, y0, lw, lh, 10)
@@ -197,7 +211,7 @@ function conky_dash_main()
     cx, y0 + 100, 12, C.lcd, 'c', false, FM)
   T(cr, 'в пути ' .. S.uptime, cx, y0 + 120, 11, C.lcd, 'c', false, FM, 0.6)
 
-  -- контрольные лампы и IP
+  -- --- warning lamps and IP · контрольные лампы и IP ---
   local k = S.vpn_kind
   local lamps = {{'VPN', k == 'on' or k == 'check', k == 'check' and C.amber or C.green},
                  {'NET', S.ifc ~= nil, C.blue},

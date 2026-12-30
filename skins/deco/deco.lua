@@ -1,7 +1,11 @@
--- deco.lua — скин Conky «Ар-деко», 2026-12-23. Свой вариант по мотивам разнесённых часов
--- и минут (как в теме Hermoso): часы крупно слева сверху, минуты справа снизу, между ними день
--- недели разрядкой и дата с римским месяцем. Тёмно-синяя карточка с двойной золотой рамкой
--- и веерами по углам. Шрифт URW Gothic. Данные — p4c-data.lua рядом.
+-- EN: deco.lua: the Conky skin "Art deco", 2026-12-23. Our own version inspired by hours and minutes
+--   set apart (as in the Hermoso theme): large hours at the top left, minutes at the bottom right, between them
+--   the letter-spaced weekday and the date with a Roman month. A dark blue card with a double gold frame
+--   and fans in the corners. Font URW Gothic. Data: p4c-data.lua next to it.
+-- RU: deco.lua: скин Conky «Ар-деко», 2026-12-23. Свой вариант по мотивам разнесённых часов
+--   и минут (как в теме Hermoso): часы крупно слева сверху, минуты справа снизу, между ними день
+--   недели разрядкой и дата с римским месяцем. Тёмно-синяя карточка с двойной золотой рамкой
+--   и веерами по углам. Шрифт URW Gothic. Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -14,7 +18,8 @@ local function T(cr, s, x, y, size, c, al, ls, bold)
   return M.text(cr, s, x, y, {f = F, s = size, c = c, al = al, ls = ls, b = bold})
 end
 
--- веер в углу: четверть круга с лучами; sx, sy — направление (±1)
+-- EN: a corner fan: a quarter circle with rays; sx, sy are the direction (±1)
+-- RU: веер в углу: четверть круга с лучами; sx, sy: направление (±1)
 local function fan(cr, x, y, sx, sy)
   cairo_set_line_width(cr, 1)
   M.rgba(cr, C.gold, 0.85)
@@ -55,7 +60,8 @@ function conky_deco_main()
   T(cr, os.date('%H'), 34, 140, 128, C.gold)
   T(cr, os.date('%M'), w - 30, h - 74, 128, C.cream, 'r')
 
-  -- день недели и дата между ними, с короткими золотыми чертами
+  -- EN: the weekday and the date between them, with short gold lines
+  -- RU: день недели и дата между ними, с короткими золотыми чертами
   local y = 172
   T(cr, M.upper(M.DAYS[S.t.wday]), w / 2, y, 15, C.cream, 'c', 5)
   T(cr, S.t.day .. '  ·  ' .. ROMAN[S.t.month] .. '  ·  ' .. S.t.year, w / 2, y + 22, 13, C.gold, 'c', 3)
@@ -64,7 +70,7 @@ function conky_deco_main()
   M.rgba(cr, C.gold)
   cairo_fill(cr)
 
-  -- строка показателей внизу
+  -- --- row of readings at the bottom · строка показателей внизу ---
   local s = string.format('ЦП %d%%   ОЗУ %d%%   ГП %s', math.floor(S.cpu + 0.5), math.floor(S.mem_p + 0.5),
     S.gu and (S.gu .. '%') or '—')
   T(cr, s, w / 2, h - 46, 11.5, C.gold, 'c', 1.5)

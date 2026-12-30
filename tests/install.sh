@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# install.sh --no-start for every skin, into a temporary home, with a stand-in conky.
+# EN: install.sh --no-start for every skin, into a temporary home, with a stand-in conky.
+# RU: install.sh --no-start для каждого скина, во временную домашнюю папку, с подставным conky.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT

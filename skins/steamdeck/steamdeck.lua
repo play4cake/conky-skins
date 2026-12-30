@@ -1,8 +1,13 @@
--- steamdeck.lua — скин Conky «Steam Deck», 2026-12-23.
--- По мотивам меню быстрого доступа SteamOS и оверлея производительности: панель #23262e,
--- шапка #1b2838, плитки с крупными цифрами, полосы-индикаторы с акцентом #1a9fff,
--- подписи заглавными с разрядкой. Шрифт Steam (Motiva Sans) не свободный — здесь Noto Sans.
--- Данные те же, что у p4c-clock (плюс видеопамять из того же вызова nvidia-smi): p4c-data.lua.
+-- EN: steamdeck.lua: the Conky skin "Steam Deck", 2026-12-23.
+--   Inspired by the SteamOS quick access menu and the performance overlay: panel #23262e,
+--   header #1b2838, tiles with large digits, progress bars with the accent #1a9fff,
+--   letter-spaced labels in capitals. The Steam font (Motiva Sans) is not free, so Noto Sans is used here.
+--   The data is the same as in p4c-clock (plus video memory from the same nvidia-smi call): p4c-data.lua.
+-- RU: steamdeck.lua: скин Conky «Steam Deck», 2026-12-23.
+--   По мотивам меню быстрого доступа SteamOS и оверлея производительности: панель #23262e,
+--   шапка #1b2838, плитки с крупными цифрами, полосы-индикаторы с акцентом #1a9fff,
+--   подписи заглавными с разрядкой. Шрифт Steam (Motiva Sans) не свободный, поэтому здесь Noto Sans.
+--   Данные те же, что у p4c-clock (плюс видеопамять из того же вызова nvidia-smi): p4c-data.lua.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -19,7 +24,8 @@ local C = {
 local function T(cr, s, x, y, size, c, al, bold, ls)
   return M.text(cr, s, x, y, {f = F, s = size, c = c, al = al, b = bold, ls = ls})
 end
--- подпись в стиле SteamOS: заглавные, жирный, разрядка
+-- EN: a label in the SteamOS style: capitals, bold, letter-spaced
+-- RU: подпись в стиле SteamOS: заглавные, жирный, разрядка
 local function CAP(cr, s, x, y, c, al) return T(cr, s, x, y, 10, c or C.grey, al, true, 1.2) end
 
 local function temp_col(t) return not t and C.grey or t >= 80 and C.hot or t >= 65 and C.warm or C.text end
@@ -29,7 +35,8 @@ local function panel(cr, w, h)
   M.rounded(cr, 0.5, 0.5, w - 1, h - 1, 8)
   M.rgba(cr, C.panel, 0.97)
   cairo_fill(cr)
-  -- шапка: градиент #1b2838 → панель
+  -- EN: header: a gradient from #1b2838 to the panel colour
+  -- RU: шапка: градиент от #1b2838 к цвету панели
   cairo_save(cr)
   M.rounded(cr, 0.5, 0.5, w - 1, h - 1, 8)
   cairo_clip(cr)
@@ -40,7 +47,8 @@ local function panel(cr, w, h)
   cairo_set_source(cr, g)
   cairo_fill(cr)
   cairo_pattern_destroy(g)
-  -- голубая полоска под шапкой, гаснет к краям (как подсветка выбранного пункта)
+  -- EN: a light blue line below the header that fades towards the edges (like the highlight of a selected item)
+  -- RU: голубая полоска под шапкой, гаснет к краям (как подсветка выбранного пункта)
   g = cairo_pattern_create_linear(0, 0, w, 0)
   cairo_pattern_add_color_stop_rgba(g, 0, C.accent[1], C.accent[2], C.accent[3], 0)
   cairo_pattern_add_color_stop_rgba(g, 0.5, C.accent[1], C.accent[2], C.accent[3], 0.9)
@@ -56,7 +64,8 @@ local function panel(cr, w, h)
   cairo_stroke(cr)
 end
 
--- плитка: подпись, справа деталь, крупное число с единицей, справа температура, полоса
+-- EN: a tile: label, detail on the right, a large number with a unit, temperature on the right, a bar
+-- RU: плитка: подпись, справа деталь, крупное число с единицей, справа температура, полоса
 local function tile(cr, x, y, w, h, cap, detail, value, unit, temp, p)
   M.rounded(cr, x, y, w, h, 6)
   M.rgba(cr, C.tile)
@@ -71,7 +80,7 @@ local function tile(cr, x, y, w, h, cap, detail, value, unit, temp, p)
   M.bar(cr, x + 12, y + h - 16, w - 24, 5, p, bar_col(p or 0), C.track, 2.5)
 end
 
--- чип состояния VPN
+-- --- VPN state chip · чип состояния VPN ---
 local function chip(cr, x_right, y, s, on, warn)
   M.font(cr, F, 10, true)
   local w = 0
@@ -92,14 +101,16 @@ function conky_steamdeck_main()
   local H = 420 + 42 * nd
   panel(cr, w, H)
 
-  -- шапка: слева раздел и имя машины, справа крупные часы и дата
+  -- EN: header: the section and the machine name on the left, a large clock and the date on the right
+  -- RU: шапка: слева раздел и имя машины, справа крупные часы и дата
   CAP(cr, 'ПРОИЗВОДИТЕЛЬНОСТЬ', P, 28, C.accent2)
   T(cr, (S.host:gsub('^desktop%-', '')), P, 50, 15, C.white, nil, true)
   local wt = T(cr, os.date('%H:%M'), w - P, 44, 30, C.white, 'r', true)
   T(cr, M.DAYS_SHORT[S.t.wday] .. ', ' .. S.t.day .. ' ' .. M.MONTHS[S.t.month] .. '  ·  ' .. os.date('%S') .. ' с',
     w - P, 60, 9.5, C.grey, 'r')
 
-  -- плитки 2×2: ЦП, ГП, ОЗУ, видеопамять
+  -- EN: 2×2 tiles: CPU, GPU, RAM, video memory
+  -- RU: плитки 2×2: ЦП, ГП, ОЗУ, видеопамять
   local tw, th, gap = (w - 2 * P - 10) / 2, 84, 10
   local y = 80
   tile(cr, P, y, tw, th, 'ЦП', M.ru_num('%.1f', S.freq) .. ' ГГц',
@@ -113,7 +124,8 @@ function conky_steamdeck_main()
   tile(cr, P + tw + gap, y, tw, th, 'ВИДЕОПАМЯТЬ', S.gmt and (M.ru_num('%.0f', S.gmt / 1024) .. ' ГБ') or nil,
     S.gmu and M.ru_num('%.1f', S.gmu / 1024) or '—', 'ГБ', nil, vp)
 
-  -- сеть: столбики приёма (голубые) и линия отдачи (белая), как график кадров в оверлее
+  -- EN: network: download bars (light blue) and an upload line (white), like the frame graph in the overlay
+  -- RU: сеть: столбики приёма (голубые) и линия отдачи (белая), как график кадров в оверлее
   y = y + th + 28
   local wl = CAP(cr, 'СЕТЬ', P, y)
   CAP(cr, M.upper(S.ifc or 'нет'), P + wl + 8, y, C.track)
@@ -143,7 +155,7 @@ function conky_steamdeck_main()
     end
   end
 
-  -- IP и VPN
+  -- --- IP and VPN · IP и VPN ---
   y = gy + gh + 24
   CAP(cr, 'IP', P, y)
   local wip = T(cr, S.ip ~= '' and S.ip or 'нет связи', P + 24, y, 12, S.ip ~= '' and C.white or C.hot, nil, true)
@@ -155,7 +167,8 @@ function conky_steamdeck_main()
   end
   chip(cr, w - P, y, vs, k == 'on' or k == 'check', k == 'check')
 
-  -- хранилище: толстые полосы, как экран «Хранилище» в настройках SteamOS
+  -- EN: storage: thick bars, as on the "Storage" screen in the SteamOS settings
+  -- RU: хранилище: толстые полосы, как экран «Хранилище» в настройках SteamOS
   y = y + 32
   CAP(cr, 'ХРАНИЛИЩЕ', P, y)
   for i, d in ipairs(S.disks) do

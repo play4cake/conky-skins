@@ -1,7 +1,11 @@
--- glass.lua — скин Conky «Стекло» (glassmorphism), 2026-12-23.
--- За карточкой — три размытых цветных пятна (радиальные градиенты), сама карточка — матовое
--- стекло: полупрозрачный белый, светлая кромка и блик. Кольца ЦП/ОЗУ/ГП с градиентом,
--- «пилюли» для VPN, градиентные полосы дисков. Шрифт Cantarell. Данные — p4c-data.lua рядом.
+-- EN: glass.lua: the Conky skin "Glass" (glassmorphism), 2026-12-23.
+--   Behind the card there are three blurred colour spots (radial gradients), the card itself is frosted
+--   glass: translucent white, a light edge and a highlight. CPU/RAM/GPU rings with a gradient,
+--   "pills" for the VPN, gradient disk bars. Font Cantarell. Data: p4c-data.lua next to it.
+-- RU: glass.lua: скин Conky «Стекло» (glassmorphism), 2026-12-23.
+--   За карточкой три размытых цветных пятна (радиальные градиенты), сама карточка: матовое
+--   стекло, полупрозрачный белый, светлая кромка и блик. Кольца ЦП/ОЗУ/ГП с градиентом,
+--   «пилюли» для VPN, градиентные полосы дисков. Шрифт Cantarell. Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -86,7 +90,8 @@ function conky_glass_main()
   local nd = #S.disks
   local H = 392 + 36 * nd + 14
 
-  -- цветные пятна за стеклом (обрезаны по карточке, чтобы у окна не было резких краёв)
+  -- EN: colour spots behind the glass (clipped to the card so that the window has no hard edges)
+  -- RU: цветные пятна за стеклом (обрезаны по карточке, чтобы у окна не было резких краёв)
   cairo_save(cr)
   M.rounded(cr, 8.5, 8.5, w - 17, H - 17, 26)
   cairo_clip(cr)
@@ -98,19 +103,19 @@ function conky_glass_main()
   cairo_restore(cr)
   glass(cr, 8.5, 8.5, w - 17, H - 17, 26, 0.14)
 
-  -- часы и дата
+  -- --- clock and date · часы и дата ---
   local wt = T(cr, os.date('%H:%M'), P - 2, 84, 58, C.white, nil, true)
   T(cr, os.date('%S'), P + wt + 6, 84, 22, C.soft)
   T(cr, M.DAYS[S.t.wday] .. ', ' .. S.t.day .. ' ' .. M.MONTHS[S.t.month], P, 110, 14, C.soft)
 
-  -- кольца
+  -- --- rings · кольца ---
   local cy, r = 168, 30
   ring(cr, w * 0.2 + 6, cy, r, S.cpu, C.pink, C.violet, 'ЦП', M.ru_num('%.1f', S.freq) .. ' ГГц')
   ring(cr, w * 0.5, cy, r, S.mem_p, C.violet, C.teal, 'ОЗУ', M.ru_num('%.1f', S.mem_u) .. ' ГБ')
   ring(cr, w * 0.8 - 6, cy, r, S.gu or 0, C.teal, C.pink, 'ГП',
     S.gt and string.format('%d °C', math.floor(S.gt + 0.5)) or nil)
 
-  -- сеть в стеклянной вставке
+  -- --- network in a glass inset · сеть в стеклянной вставке ---
   local nx, ny, nw, nh = P - 8, 254, w - 2 * P + 16, 82
   glass(cr, nx, ny, nw, nh, 18, 0.10)
   T(cr, 'Сеть', nx + 14, ny + 24, 13, C.white, nil, true)
@@ -139,7 +144,7 @@ function conky_glass_main()
     cairo_stroke(cr)
   end
 
-  -- IP и VPN
+  -- --- IP and VPN · IP и VPN ---
   local y = 364
   local wip = T(cr, S.ip ~= '' and S.ip or 'нет связи', P, y, 12.5, C.white)
   local k = S.vpn_kind
@@ -147,7 +152,7 @@ function conky_glass_main()
     function(a) return 'VPN · ' .. a end) or k == 'check' and 'VPN · проверка' or 'VPN выкл'
   pill(cr, w - P, y, vs, k == 'on')
 
-  -- диски
+  -- --- disks · диски ---
   for i, d in ipairs(S.disks) do
     local yy = 392 + 36 * (i - 1) + 10
     T(cr, d.label, P, yy, 12.5, C.white, nil, true)

@@ -1,6 +1,9 @@
--- report.conkyrc — скин «Сводка» из conky-skins (2026-12-23), всё рисует report.lua рядом.
--- Окно справа сверху, под верхней панелью; ~ в lua_load conky раскрывает сам.
--- Скрытый блок в conky.text нужен, чтобы conky считал ${top} для таблицы процессов.
+-- EN: report.conkyrc: the "Report" skin from conky-skins (2026-12-23), everything is drawn by report.lua next to it.
+--   The window is at the top right, below the top panel; conky expands ~ in lua_load itself.
+--   The hidden block in conky.text is needed so that conky computes ${top} for the process table.
+-- RU: report.conkyrc: скин «Сводка» из conky-skins (2026-12-23), всё рисует report.lua рядом.
+--   Окно справа сверху, под верхней панелью; ~ в lua_load conky раскрывает сам.
+--   Скрытый блок в conky.text нужен, чтобы conky считал ${top} для таблицы процессов.
 
 conky.config = {
   background = false,

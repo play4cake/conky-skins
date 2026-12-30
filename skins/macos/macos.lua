@@ -1,13 +1,17 @@
--- macos.lua — скин Conky «Виджеты» в духе macOS (тёмная тема), 2026-12-23.
--- Плитки со скруглением 24 px: стрелочные часы, календарь месяца с отмеченным сегодняшним днём,
--- кольца активности (ЦП, ОЗУ, ГП), температуры, широкие плитки «Сеть» и «Хранилище».
--- Шрифт Ubuntu Sans (вместо SF Pro). Данные — p4c-data.lua рядом.
+-- EN: macos.lua: the Conky skin "Widgets" in the spirit of macOS (dark theme), 2026-12-23.
+--   Tiles with 24 px rounded corners: an analog clock, a month calendar with today marked,
+--   activity rings (CPU, RAM, GPU), temperatures, wide "Network" and "Storage" tiles.
+--   Font Ubuntu Sans (instead of SF Pro). Data: p4c-data.lua next to it.
+-- RU: macos.lua: скин Conky «Виджеты» в духе macOS (тёмная тема), 2026-12-23.
+--   Плитки со скруглением 24 px: стрелочные часы, календарь месяца с отмеченным сегодняшним днём,
+--   кольца активности (ЦП, ОЗУ, ГП), температуры, широкие плитки «Сеть» и «Хранилище».
+--   Шрифт Ubuntu Sans (вместо SF Pro). Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
 
 local F = 'Ubuntu Sans'
-local G, TS = 12, 152          -- зазор и сторона малой плитки
+local G, TS = 12, 152          -- gap and side of a small tile · зазор и сторона малой плитки
 local C = {
   tile = M.hex('#1c1c1e'), tile2 = M.hex('#2c2c2e'), white = M.hex('#ffffff'), grey = M.hex('#98989d'),
   red = M.hex('#ff453a'), orange = M.hex('#ff9f0a'), ring1 = M.hex('#fa114f'), ring2 = M.hex('#92e82a'),
@@ -73,7 +77,7 @@ local function calendar_tile(cr, x, y, t)
   local cw, x0, y0 = 18.5, x + 12, y + 46
   for i, d in ipairs(WD) do T(cr, d, x0 + (i - 0.5) * cw, y0, 9, C.grey, 'c', true) end
   local first = os.time({year = t.year, month = t.month, day = 1, hour = 12})
-  local wday1 = (tonumber(os.date('%w', first)) + 6) % 7          -- 0 = понедельник
+  local wday1 = (tonumber(os.date('%w', first)) + 6) % 7          -- 0 = Monday · 0 = понедельник
   local days = tonumber(os.date('%d', os.time({year = t.year, month = t.month + 1, day = 0, hour = 12})))
   for d = 1, days do
     local idx = wday1 + d - 1
@@ -140,7 +144,7 @@ function conky_macos_main()
   rings_tile(cr, x1, y, S)
   temp_tile(cr, x2, y, S)
 
-  -- широкая плитка «Сеть»
+  -- --- wide tile "Network" · широкая плитка «Сеть» ---
   y = y + TS + G
   local nh = 132
   tile(cr, x1, y, WW, nh)
@@ -178,12 +182,13 @@ function conky_macos_main()
     cairo_stroke(cr)
   end
   M.arrow_text(cr, '↓', M.speed(S.down), x1 + WW / 2 - 8, y + nh - 12, {f = F, s = 11.5, c = C.blue, b = true})
-  -- ↑ рисуем через arrow_text (в Ubuntu Sans нет стрелки); arrow_text выравнивает вправо — сдвигаем
+  -- EN: ↑ is drawn with arrow_text (Ubuntu Sans has no arrow); arrow_text aligns to the right, so x is shifted
+  -- RU: ↑ рисуем через arrow_text (в Ubuntu Sans нет стрелки); arrow_text выравнивает вправо, поэтому сдвигаем
   local us = M.speed(S.up)
   local ux = x1 + WW / 2 + 8 + M.measure(cr, '↑', {f = M.AF, s = 11.5 * 0.9}) + 3 + M.measure(cr, us, {f = F, s = 11.5, b = true})
   M.arrow_text(cr, '↑', us, ux, y + nh - 12, {f = F, s = 11.5, c = C.orange, b = true})
 
-  -- широкая плитка «Хранилище»
+  -- --- wide tile "Storage" · широкая плитка «Хранилище» ---
   y = y + nh + G
   local sh = 40 + 34 * #S.disks
   tile(cr, x1, y, WW, sh)

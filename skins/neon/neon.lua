@@ -1,7 +1,11 @@
--- neon.lua — скин Conky «Неон» (киберпанк), 2026-12-23.
--- Тёмно-фиолетовая панель со срезанными углами и неоновой обводкой, часы с «глитчем»
--- (сдвинутые голубой и малиновый слои), сегментные шкалы с переходом голубой → малиновый,
--- светящийся график сети. Шрифт Ubuntu Mono. Данные — p4c-data.lua рядом.
+-- EN: neon.lua: the Conky skin "Neon" (cyberpunk), 2026-12-23.
+--   A dark purple panel with cut corners and a neon outline, a clock with a "glitch"
+--   (shifted cyan and crimson layers), segmented bars going from cyan to crimson,
+--   a glowing network graph. Font Ubuntu Mono. Data: p4c-data.lua next to it.
+-- RU: neon.lua: скин Conky «Неон» (киберпанк), 2026-12-23.
+--   Тёмно-фиолетовая панель со срезанными углами и неоновой обводкой, часы с «глитчем»
+--   (сдвинутые голубой и малиновый слои), сегментные шкалы с переходом голубой → малиновый,
+--   светящийся график сети. Шрифт Ubuntu Mono. Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -21,7 +25,8 @@ local function G(cr, s, x, y, size, c, al, bold)
   return M.glow(cr, s, x, y, {f = F, s = size, c = c, al = al, b = bold, gw = size * 0.35})
 end
 
--- панель со срезанными углами (слева сверху и справа снизу)
+-- EN: a panel with cut corners (top left and bottom right)
+-- RU: панель со срезанными углами (слева сверху и справа снизу)
 local function shape(cr, x, y, w, h, cut)
   cairo_new_path(cr)
   cairo_move_to(cr, x + cut, y)
@@ -41,7 +46,8 @@ local function panel(cr, w, h)
   cairo_set_source(cr, g)
   cairo_fill(cr)
   cairo_pattern_destroy(g)
-  -- тонкие горизонтальные линии, как на старом мониторе
+  -- EN: thin horizontal lines, as on an old monitor
+  -- RU: тонкие горизонтальные линии, как на старом мониторе
   cairo_save(cr)
   shape(cr, 3, 3, w - 6, h - 6, 20)
   cairo_clip(cr)
@@ -53,7 +59,8 @@ local function panel(cr, w, h)
   M.rgba(cr, C.cyan, 0.035)
   cairo_stroke(cr)
   cairo_restore(cr)
-  -- неоновая обводка: несколько штрихов от широкого прозрачного к тонкому яркому
+  -- EN: neon outline: several strokes from a wide transparent one to a thin bright one
+  -- RU: неоновая обводка: несколько штрихов от широкого прозрачного к тонкому яркому
   for _, s in ipairs({{7, 0.10}, {4, 0.22}, {1.4, 1}}) do
     shape(cr, 3, 3, w - 6, h - 6, 20)
     cairo_set_line_width(cr, s[1])
@@ -76,7 +83,8 @@ local function neon_line(cr, x1, x2, y)
   cairo_pattern_destroy(g)
 end
 
--- сегментная шкала: цвет сегмента — от голубого к малиновому по положению
+-- EN: a segmented bar: the segment colour goes from cyan to crimson by position
+-- RU: сегментная шкала: цвет сегмента от голубого к малиновому по положению
 local function segbar(cr, x, y, w, h, p, n)
   local sw = w / n
   local lit = math.floor((p or 0) / 100 * n + 0.5)
@@ -114,12 +122,13 @@ function conky_neon_main()
   local H = 404 + 34 * (nd - 1) + 34
   panel(cr, w, H)
 
-  -- шапка
+  -- --- header · шапка ---
   local wl = T(cr, 'SYS://', P + 8, 28, 12, C.cyan, nil, true)
   T(cr, M.upper((S.host:gsub('^desktop%-', ''))), P + 8 + wl, 28, 12, C.pink, nil, true)
   T(cr, 'UP ' .. M.upper(S.uptime), w - P, 28, 11, C.dim, 'r', false, 1)
 
-  -- часы с глитчем: малиновый и голубой слои со сдвигом, сверху светящийся белый
+  -- EN: clock with a glitch: shifted crimson and cyan layers, a glowing white one on top
+  -- RU: часы с глитчем: малиновый и голубой слои со сдвигом, сверху светящийся белый
   local hm, x = os.date('%H:%M'), P - 2
   T(cr, hm, x - 2, 92, 64, C.pink, nil, true, nil, 0.75)
   T(cr, hm, x + 2, 92, 64, C.cyan, nil, true, nil, 0.75)
@@ -128,7 +137,7 @@ function conky_neon_main()
   T(cr, M.upper(M.DAYS[S.t.wday] .. ' · ' .. S.t.day .. ' ' .. M.MONTHS[S.t.month]), P, 118, 11, C.pink, nil, true, 2)
   neon_line(cr, P, w - P, 132)
 
-  -- ЦП, ОЗУ, ГП
+  -- --- CPU, RAM, GPU · ЦП, ОЗУ, ГП ---
   local y = 160
   metric(cr, w, y, 'ЦП', M.ru_num('%.1f', S.freq) .. ' ГГц' .. (S.ctemp and string.format(' · %d°', math.floor(S.ctemp + 0.5)) or ''),
     string.format('%d%%', math.floor(S.cpu + 0.5)), S.cpu)
@@ -137,7 +146,8 @@ function conky_neon_main()
   metric(cr, w, y + 80, 'ГП', S.gt and string.format('%d°', math.floor(S.gt + 0.5)) or nil,
     S.gu and string.format('%d%%', S.gu) or '—', S.gu or 0)
 
-  -- сеть: светящиеся линии приёма (голубая) и отдачи (малиновая) на сетке
+  -- EN: network: glowing lines of download (cyan) and upload (crimson) on a grid
+  -- RU: сеть: светящиеся линии приёма (голубая) и отдачи (малиновая) на сетке
   y = 292
   local wn = T(cr, 'NET', P, y, 12, C.cyan, nil, true, 1.5)
   T(cr, S.ifc or '—', P + wn + 10, y, 11, C.dim)
@@ -174,7 +184,7 @@ function conky_neon_main()
     end
   end
 
-  -- IP и VPN
+  -- --- IP and VPN · IP и VPN ---
   y = 378
   local wi = T(cr, 'IP ', P, y, 12, C.dim, nil, true)
   local wip = T(cr, S.ip ~= '' and S.ip or 'OFFLINE', P + wi, y, 12, S.ip ~= '' and C.white or C.pink, nil, true)
@@ -187,7 +197,7 @@ function conky_neon_main()
     G(cr, k == 'check' and 'VPN::SYNC' or 'VPN::OFF', w - P, y, 12, C.pink, 'r', true)
   end
 
-  -- диски
+  -- --- disks · диски ---
   for i, d in ipairs(S.disks) do
     local yy = 404 + 34 * (i - 1) + 6
     T(cr, M.upper(d.label), P, yy, 11, C.cyan, nil, true, 1.2)

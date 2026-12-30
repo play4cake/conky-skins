@@ -1,14 +1,19 @@
--- report.lua — скин Conky «Сводка», 2026-12-23. Свой вариант по мотивам подробной сводки
--- о системе (как в теме MySysInfoConky): разделы с заголовками капсом и тонкой чертой,
--- градиентные полоски, таблица из пяти самых активных процессов, графики сети. IP и VPN
--- в одну строку. Шрифт Noto Sans, полупрозрачная графитовая подложка. Данные — p4c-data.lua.
--- Процессы берутся через ${top}: в conkyrc для этого есть скрытый блок ${if_match}…${endif}.
+-- EN: report.lua: the Conky skin "Report", 2026-12-23. Our own version inspired by a detailed system
+--   summary (as in the MySysInfoConky theme): sections with titles in capitals and a thin line,
+--   gradient bars, a table of the five busiest processes, network graphs. IP and VPN
+--   in one row. Font Noto Sans, a translucent graphite card. Data: p4c-data.lua.
+--   The processes come from ${top}: the conkyrc has a hidden block ${if_match}…${endif} for that.
+-- RU: report.lua: скин Conky «Сводка», 2026-12-23. Свой вариант по мотивам подробной сводки
+--   о системе (как в теме MySysInfoConky): разделы с заголовками капсом и тонкой чертой,
+--   градиентные полоски, таблица из пяти самых активных процессов, графики сети. IP и VPN
+--   в одну строку. Шрифт Noto Sans, полупрозрачная графитовая подложка. Данные: p4c-data.lua.
+--   Процессы берутся через ${top}: в conkyrc для этого есть скрытый блок ${if_match}…${endif}.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
 
 local F = 'Noto Sans'
-local X0, X1 = 18, 342             -- поля
+local X0, X1 = 18, 342             -- margins · поля
 local C = {
   bg = M.hex('#16181d'), head = M.hex('#7dd3fc'), text = M.hex('#e5e7eb'), dim = M.hex('#9ca3af'),
   rule = {1, 1, 1, 0.16}, a = M.hex('#38bdf8'), b = M.hex('#a78bfa'), warn = M.hex('#f87171'),
@@ -28,7 +33,8 @@ local function head(cr, y, title)
   cairo_stroke(cr)
 end
 
--- полоска с градиентом голубой → фиолетовый (красный при ≥ 90 %)
+-- EN: a bar with a gradient from light blue to purple (red at ≥ 90 %)
+-- RU: полоска с градиентом голубой → фиолетовый (красный при ≥ 90 %)
 local function gbar(cr, x, y, w, p)
   p = math.max(0, math.min(100, p or 0))
   M.rounded(cr, x, y, w, 5, 2.5)
@@ -46,7 +52,8 @@ local function gbar(cr, x, y, w, p)
   cairo_pattern_destroy(g)
 end
 
--- строка «подпись … значение» с полоской под ней
+-- EN: a row "label … value" with a bar below it
+-- RU: строка «подпись … значение» с полоской под ней
 local function row(cr, y, label, value, p)
   T(cr, label, X0, y, 12)
   T(cr, value, X1, y, 11.5, C.dim, 'r')
@@ -71,7 +78,7 @@ function conky_report_main()
   M.rgba(cr, C.bg, 0.8)
   cairo_fill(cr)
 
-  -- система
+  -- --- system · система ---
   head(cr, yS, 'Система')
   T(cr, os.date('%H:%M'), X0, yS + 36, 30, C.text, nil, true)
   T(cr, M.DAYS[S.t.wday], X1, yS + 21, 12, C.text, 'r')
@@ -80,7 +87,7 @@ function conky_report_main()
   T(cr, 'в работе ' .. S.uptime, X1, yS + 58, 11.5, C.dim, 'r')
   T(cr, 'ядро ' .. si.kernel, X0, yS + 75, 11, C.dim)
 
-  -- ресурсы
+  -- --- resources · ресурсы ---
   head(cr, yC, 'Ресурсы')
   T(cr, M.fit(cr, {si.cpu, (si.cpu:gsub('%s*%d+%-Core', ''))}, {f = F, s = 11}, X1 - X0), X0, yC + 19, 11, C.dim)
   row(cr, yC + 38, 'Процессор', string.format('%d%%  ·  ', math.floor(S.cpu + 0.5)) .. M.ru_num('%.1f', S.freq) ..
@@ -91,7 +98,7 @@ function conky_report_main()
   if S.gmu and S.gmt then gv = gv .. '  ·  ' .. M.ru_num('%.1f', S.gmu / 1024) .. ' ГБ' end
   row(cr, yC + 94, M.fit(cr, {S.gpu, 'Видеокарта'}, {f = F, s = 12}, 120), gv, S.gu or 0)
 
-  -- процессы
+  -- --- processes · процессы ---
   head(cr, yP, 'Процессы')
   T(cr, 'ЦП', X1 - 70, yP + 18, 10, C.dim, 'r')
   T(cr, 'ОЗУ', X1, yP + 18, 10, C.dim, 'r')
@@ -107,13 +114,13 @@ function conky_report_main()
     end
   end
 
-  -- диски
+  -- --- disks · диски ---
   head(cr, yD, 'Диски')
   for i, d in ipairs(S.disks) do
     row(cr, yD + 20 + 28 * (i - 1), d.label, M.ru_size(d.free) .. ' свободно из ' .. M.ru_size(d.size), d.used)
   end
 
-  -- сеть
+  -- --- network · сеть ---
   head(cr, yN, 'Сеть')
   local y = yN + 20
   T(cr, S.ifc or 'нет сети', X0, y, 12)

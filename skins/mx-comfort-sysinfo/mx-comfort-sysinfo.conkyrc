@@ -1,10 +1,17 @@
--- mx-comfort-sysinfo.conkyrc — тема «MX-Comfort-Sysinfo» из пакета mx-conky-data-themes (MX Linux).
--- Автор: Melber (MX Linux) при участии Ceeslans, версия 20230622.
--- Источник: https://github.com/MX-Linux/mx-conky-data
--- Изменения 2026-12-23 (conky-skins): окно справа сверху под панелью, свой класс окна,
--- пути через ~/.conky/mx-comfort-sysinfo, 24-часовое время, русские подписи там, где у шрифта есть
--- кириллица, видеокарта NVIDIA через nvidia-smi, диски /, /home, /mnt/data.
--- own_window_argb_value 255 вместо 0: иначе conky 1.22 не рисует шкалы и линии.
+-- EN: mx-comfort-sysinfo.conkyrc: the "MX-Comfort-Sysinfo" theme from the package mx-conky-data-themes (MX Linux).
+--   Author: Melber (MX Linux) with contributions by Ceeslans, version 20230622.
+--   Source: https://github.com/MX-Linux/mx-conky-data
+--   Changes 2026-12-23 (conky-skins): the window is at the top right below the panel and has its own class,
+--   paths through ~/.conky/mx-comfort-sysinfo, 24-hour time, Russian labels where the font has
+--   Cyrillic, the NVIDIA card through nvidia-smi, the disks /, /home, /mnt/data.
+--   own_window_argb_value is 255 instead of 0: otherwise conky 1.22 does not draw bars and lines.
+-- RU: mx-comfort-sysinfo.conkyrc: тема «MX-Comfort-Sysinfo» из пакета mx-conky-data-themes (MX Linux).
+--   Автор: Melber (MX Linux) при участии Ceeslans, версия 20230622.
+--   Источник: https://github.com/MX-Linux/mx-conky-data
+--   Изменения 2026-12-23 (conky-skins): окно справа сверху под панелью, свой класс окна,
+--   пути через ~/.conky/mx-comfort-sysinfo, 24-часовое время, русские подписи там, где у шрифта есть
+--   кириллица, видеокарта NVIDIA через nvidia-smi, диски /, /home, /mnt/data.
+--   own_window_argb_value 255 вместо 0: иначе conky 1.22 не рисует шкалы и линии.
 
 conky.config = {
 	own_window_class = 'P4CConkyMXComfortSysinfo',
@@ -31,7 +38,9 @@ own_window_argb_visual = true,
 --# Use: own_window_type normal
 --# Use: own_window_transparent no
 --# Valid range is 0-255, where 0 is 0% opacity, and 255 is 100% opacity.
-own_window_argb_value = 255,  -- 2026-12-23: при 0 conky 1.22 не рисует шкалы и линии; фон прозрачен и так (own_window_transparent)
+-- EN: 2026-12-23: with 0 conky 1.22 does not draw bars and lines; the background is transparent anyway (own_window_transparent)
+-- RU: 2026-12-23: при 0 conky 1.22 не рисует шкалы и линии; фон прозрачен и так (own_window_transparent)
+own_window_argb_value = 255,
 own_window_colour = '000000',
 
 minimum_width = 250, 

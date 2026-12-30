@@ -1,7 +1,11 @@
--- smooth.lua — скин Conky «Плавный», 2026-12-23. Свой вариант по мотивам тонких геометрических
--- часов (как в теме SmoothInfo): часы светлые, минуты фиолетовые, справа за тонкой чертой —
--- столбик «день / месяц / число»; ниже версия ядра и точечные шкалы по 10 точек.
--- Шрифт URW Gothic (свободный клон Avant Garde). Без подложки, с тенью. Данные — p4c-data.lua.
+-- EN: smooth.lua: the Conky skin "Smooth", 2026-12-23. Our own version inspired by a thin geometric
+--   clock (as in the SmoothInfo theme): light hours, purple minutes, on the right behind a thin line
+--   a column "weekday / month / day"; below them the kernel version and dotted bars of 10 dots.
+--   Font URW Gothic (a free clone of Avant Garde). No card, with a shadow. Data: p4c-data.lua.
+-- RU: smooth.lua: скин Conky «Плавный», 2026-12-23. Свой вариант по мотивам тонких геометрических
+--   часов (как в теме SmoothInfo): часы светлые, минуты фиолетовые, справа за тонкой чертой
+--   столбик «день / месяц / число»; ниже версия ядра и точечные шкалы по 10 точек.
+--   Шрифт URW Gothic (свободный клон Avant Garde). Без подложки, с тенью. Данные: p4c-data.lua.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -14,7 +18,8 @@ local function T(cr, s, x, y, size, c, al, bold)
   return M.text(cr, s, x, y, {f = F, s = size, c = c, al = al, b = bold, sh = 0.45})
 end
 
--- точечная шкала: 10 точек, закрашено по p
+-- EN: a dotted bar: 10 dots, filled according to p
+-- RU: точечная шкала: 10 точек, закрашено по p
 local function dots(cr, x, y, p, c)
   local lit = math.floor((p or 0) / 10 + 0.5)
   if (p or 0) > 0 and lit == 0 then lit = 1 end

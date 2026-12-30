@@ -1,13 +1,19 @@
--- gnome.lua — скин Conky «GNOME 50 / libadwaita», 2026-12-23.
--- Тёмное окно #242424, списки-карточки #303030 со скруглением 12 px (как boxed-list в
--- «Настройках» GNOME), акцент #3584e4, индикаторы-полоски и переключатель VPN как AdwSwitch.
--- Шрифт: Adwaita Sans (шрифт GNOME 48+), если стоит, иначе Cantarell.
--- Данные те же, что у p4c-clock: см. p4c-data.lua рядом.
+-- EN: gnome.lua: the Conky skin "GNOME 50 / libadwaita", 2026-12-23.
+--   A dark window #242424, card lists #303030 with 12 px rounded corners (like boxed-list in
+--   GNOME Settings), accent #3584e4, progress bars and a VPN switch like AdwSwitch.
+--   Font: Adwaita Sans (the font of GNOME 48+) if it is installed, otherwise Cantarell.
+--   The data is the same as in p4c-clock: see p4c-data.lua next to it.
+-- RU: gnome.lua: скин Conky «GNOME 50 / libadwaita», 2026-12-23.
+--   Тёмное окно #242424, списки-карточки #303030 со скруглением 12 px (как boxed-list в
+--   «Настройках» GNOME), акцент #3584e4, индикаторы-полоски и переключатель VPN как AdwSwitch.
+--   Шрифт: Adwaita Sans (шрифт GNOME 48+), если стоит, иначе Cantarell.
+--   Данные те же, что у p4c-clock: см. p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
 
--- Adwaita Sans, если установлен (fc-list), иначе Cantarell
+-- EN: Adwaita Sans if it is installed (fc-list), otherwise Cantarell
+-- RU: Adwaita Sans, если установлен (fc-list), иначе Cantarell
 local F = 'Cantarell'
 do
   local p = io.popen('fc-list -q "Adwaita Sans" && echo y')
@@ -17,9 +23,9 @@ do
   end
 end
 
-local P = 14              -- поля окна
-local RP = 14             -- поля внутри строки списка
-local ROW = 52            -- высота строки
+local P = 14              -- window margins · поля окна
+local RP = 14             -- margins inside a list row · поля внутри строки списка
+local ROW = 52            -- row height · высота строки
 local C = {
   win    = M.hex('#242424'), card = M.hex('#303030'),
   accent = M.hex('#3584e4'), accent_fg = M.hex('#78aeed'),
@@ -35,7 +41,8 @@ end
 
 local function level_col(p) return p >= 95 and C.err or p >= 85 and C.warn or C.accent end
 
--- окно: заливка, тонкая светлая обводка и мягкая тень снизу
+-- EN: window: a fill, a thin light outline and a soft shadow at the bottom
+-- RU: окно: заливка, тонкая светлая обводка и мягкая тень снизу
 local function window(cr, w, h)
   for i = 3, 1, -1 do
     M.rounded(cr, 4 - i, 6 - i, w - 8 + 2 * i, h - 8 + 2 * i, 16 + i)
@@ -50,7 +57,8 @@ local function window(cr, w, h)
   cairo_stroke(cr)
 end
 
--- boxed-list: карточка с n строками заданной высоты и разделителями
+-- EN: boxed-list: a card with n rows of the given heights and separators
+-- RU: boxed-list: карточка с n строками заданной высоты и разделителями
 local function list(cr, x, y, w, heights)
   local h = 0
   for _, v in ipairs(heights) do h = h + v end
@@ -69,7 +77,8 @@ end
 
 local function group_title(cr, s, x, y) T(cr, s, x + 4, y, 11.5, C.dim, nil, true) end
 
--- строка: заголовок + подзаголовок слева, значение и полоска справа
+-- EN: a row: title + subtitle on the left, value and bar on the right
+-- RU: строка: заголовок + подзаголовок слева, значение и полоска справа
 local function row(cr, x, y, w, title, sub, value, p, vcol)
   T(cr, title, x + RP, y + 22, 12.5, C.white)
   if sub then T(cr, sub, x + RP, y + 39, 10.5, C.dim) end
@@ -79,7 +88,8 @@ local function row(cr, x, y, w, title, sub, value, p, vcol)
   end
 end
 
--- переключатель как AdwSwitch: 44×24, на — акцент и ручка справа
+-- EN: a switch like AdwSwitch: 44×24, when on: the accent colour and the knob on the right
+-- RU: переключатель как AdwSwitch: 44×24, когда включён: акцент и ручка справа
 local function switch(cr, x, y, on, warn)
   M.rounded(cr, x, y, 44, 24, 12)
   M.rgba(cr, on and (warn and C.yellow or C.accent) or {1, 1, 1, 0.20})
@@ -99,13 +109,14 @@ function conky_gnome_main()
   window(cr, w, H)
   local x, lw = P, w - 2 * P
 
-  -- шапка: часы как в GNOME Clocks, справа день недели и дата
+  -- EN: header: a clock as in GNOME Clocks, the weekday and the date on the right
+  -- RU: шапка: часы как в GNOME Clocks, справа день недели и дата
   local wt = T(cr, os.date('%H:%M'), x + 6, 70, 54, C.white, nil, true)
   T(cr, os.date('%S'), x + 10 + wt, 70, 20, C.accent_fg)
   T(cr, M.DAYS[S.t.wday], w - P - 6, 46, 14, C.white, 'r', true)
   T(cr, S.t.day .. ' ' .. M.MONTHS[S.t.month], w - P - 6, 66, 12.5, C.dim, 'r')
 
-  -- Система
+  -- --- system · система ---
   local y = 102
   group_title(cr, 'Система', x, y)
   y = y + 10
@@ -121,7 +132,8 @@ function conky_gnome_main()
     (S.gmu and S.gmt and ('  ·  ' .. M.ru_num('%.1f', S.gmu / 1024) .. ' из ' .. M.ru_num('%.0f', S.gmt / 1024) .. ' ГБ') or ''),
     S.gu and string.format('%d %%', S.gu) or '—', S.gu or 0, S.gt and S.gt >= 80 and C.warn)
 
-  -- Сеть: строка с графиком, внешний IP, VPN-переключатель
+  -- EN: network: a row with a graph, the public IP, a VPN switch
+  -- RU: сеть: строка с графиком, внешний IP, VPN-переключатель
   y = y + 3 * ROW + 26
   group_title(cr, 'Сеть', x, y)
   y = y + 10
@@ -165,7 +177,7 @@ function conky_gnome_main()
   T(cr, sub, x + RP, yr + 39, 10.5, k == 'on' and C.accent_fg or C.dim)
   switch(cr, x + lw - RP - 44, yr + 14, k == 'on' or k == 'check', k == 'check')
 
-  -- Диски
+  -- --- disks · диски ---
   y = yr + ROW + 26
   group_title(cr, 'Диски', x, y)
   y = y + 10

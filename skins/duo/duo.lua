@@ -1,7 +1,11 @@
--- duo.lua — скин Conky «Дуэт», 2026-12-23. Свой вариант по мотивам больших накладывающихся
--- цифр (как в теме Cowon): часы — контуром, минуты — полупрозрачной заливкой поверх, со сдвигом
--- по диагонали; ниже дата разрядкой и строка «пилюль» с загрузкой и дисками. Без подложки,
--- только мягкая тень. Шрифт URW Gothic (свободный геометрический гротеск). Данные — p4c-data.lua.
+-- EN: duo.lua: the Conky skin "Duo", 2026-12-23. Our own version inspired by large overlapping
+--   digits (as in the Cowon theme): the hours are outlined, the minutes are a translucent fill on top, shifted
+--   diagonally; below them the letter-spaced date and a row of "pills" with the load and the disks. No card,
+--   only a soft shadow. Font URW Gothic (a free geometric sans serif). Data: p4c-data.lua.
+-- RU: duo.lua: скин Conky «Дуэт», 2026-12-23. Свой вариант по мотивам больших накладывающихся
+--   цифр (как в теме Cowon): часы контуром, минуты полупрозрачной заливкой поверх, со сдвигом
+--   по диагонали; ниже дата разрядкой и строка «пилюль» с загрузкой и дисками. Без подложки,
+--   только мягкая тень. Шрифт URW Gothic (свободный геометрический гротеск). Данные: p4c-data.lua.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -9,7 +13,8 @@ local M = dofile(DIR .. 'p4c-data.lua')
 local F = 'URW Gothic'
 local C = {cream = M.hex('#efe6d2'), coral = M.hex('#ff6f59'), dim = M.hex('#cfc6b4')}
 
--- цифры контуром: тень, затем обводка
+-- EN: outlined digits: the shadow, then the stroke
+-- RU: цифры контуром: тень, затем обводка
 local function outline(cr, s, x, y, size, c, lw)
   M.font(cr, F, size)
   for _, o in ipairs({{2, 3, 0, 0, 0, 0.35}, {0, 0, c[1], c[2], c[3], 1}}) do
@@ -59,7 +64,8 @@ function conky_duo_main()
   M.text(cr, M.upper(M.DAYS[S.t.wday] .. ' · ' .. S.t.day .. ' ' .. M.MONTHS[S.t.month]), 14, 368,
     {f = F, s = 14, c = C.cream, ls = 3, sh = 0.5})
 
-  -- пилюли: две строки, перенос по ширине окна
+  -- EN: pills: two rows, wrapped at the window width
+  -- RU: пилюли: две строки, перенос по ширине окна
   local items = {
     {'ЦП', string.format('%d%%', math.floor(S.cpu + 0.5)), S.cpu >= 85},
     {'ОЗУ', string.format('%d%%', math.floor(S.mem_p + 0.5)), S.mem_p >= 85},

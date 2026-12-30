@@ -1,7 +1,11 @@
--- ink.lua — скин Conky «Чернила», 2026-12-23. Свой вариант по мотивам рукописных часов
--- (как в теме Emays): время каллиграфическим Z003 (свободный клон Zapf Chancery), справа
--- число и месяц, день недели; внизу строка показателей антиквой P052. Без подложки, с тенью.
--- Данные — p4c-data.lua рядом.
+-- EN: ink.lua: the Conky skin "Ink", 2026-12-23. Our own version inspired by a handwritten clock
+--   (as in the Emays theme): the time in the calligraphic Z003 (a free clone of Zapf Chancery), on the right
+--   the day and month and the weekday; at the bottom a row of readings in the serif P052. No card, with a shadow.
+--   Data: p4c-data.lua next to it.
+-- RU: ink.lua: скин Conky «Чернила», 2026-12-23. Свой вариант по мотивам рукописных часов
+--   (как в теме Emays): время каллиграфическим Z003 (свободный клон Zapf Chancery), справа
+--   число и месяц, день недели; внизу строка показателей антиквой P052. Без подложки, с тенью.
+--   Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -24,7 +28,7 @@ function conky_ink_main()
   T(cr, M.MONTHS[S.t.month], x + wd + 10, 60, 28, C.soft, FZ)
   T(cr, M.DAYS[S.t.wday], x, 104, 34, C.white, FZ)
 
-  -- строка показателей
+  -- --- row of readings · строка показателей ---
   local items = {
     {'процессор', string.format('%d%%', math.floor(S.cpu + 0.5))},
     {'память', M.ru_num('%.1f', S.mem_u) .. ' из ' .. M.ru_num('%.0f', S.mem_t) .. ' ГБ'},

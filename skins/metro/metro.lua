@@ -1,13 +1,17 @@
--- metro.lua — скин Conky «Линия метро», 2026-12-23. Свой вариант по мотивам вертикальной
--- ленты со значками (как в теме Futuriste): слева волнистая линия с «станциями», в каждой —
--- значок, нарисованный cairo (часы, монитор, чип, планка памяти, видеокарта, диск, сеть),
--- справа раздел. Полупрозрачная тёмная подложка. Шрифт Ubuntu. Данные — p4c-data.lua рядом.
+-- EN: metro.lua: the Conky skin "Metro line", 2026-12-23. Our own version inspired by a vertical
+--   ribbon with icons (as in the Futuriste theme): on the left a wavy line with "stations", each with
+--   an icon drawn with cairo (clock, monitor, chip, memory module, graphics card, disk, network),
+--   on the right the section. A translucent dark card. Font Ubuntu. Data: p4c-data.lua next to it.
+-- RU: metro.lua: скин Conky «Линия метро», 2026-12-23. Свой вариант по мотивам вертикальной
+--   ленты со значками (как в теме Futuriste): слева волнистая линия со «станциями», в каждой
+--   значок, нарисованный cairo (часы, монитор, чип, планка памяти, видеокарта, диск, сеть),
+--   справа раздел. Полупрозрачная тёмная подложка. Шрифт Ubuntu. Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
 
 local F = 'Ubuntu'
-local TX = 66                      -- левый край текста
+local TX = 66                      -- left edge of the text · левый край текста
 local C = {
   bg = M.hex('#0b1020'), teal = M.hex('#2dd4bf'), indigo = M.hex('#818cf8'), white = M.hex('#eef2ff'),
   dim = M.hex('#94a3b8'), track = {1, 1, 1, 0.12}, warn = M.hex('#fb7185'),
@@ -91,7 +95,7 @@ function conky_metro_main()
   M.rounded(cr, 0, 0, w, H, 18)
   M.rgba(cr, C.bg, 0.78)
   cairo_fill(cr)
-  -- волнистая линия с градиентом
+  -- --- wavy line with a gradient · волнистая линия с градиентом ---
   local g = cairo_pattern_create_linear(0, 20, 0, H - 30)
   cairo_pattern_add_color_stop_rgba(g, 0, C.teal[1], C.teal[2], C.teal[3], 0.9)
   cairo_pattern_add_color_stop_rgba(g, 1, C.indigo[1], C.indigo[2], C.indigo[3], 0.9)
@@ -104,39 +108,39 @@ function conky_metro_main()
   cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT)
   cairo_pattern_destroy(g)
 
-  -- время
+  -- --- time · время ---
   station(cr, YS[1], 'clock')
   local wt = T(cr, os.date('%H:%M'), TX - 2, YS[1] + 14, 40, C.white, nil, true)
   T(cr, os.date('%S'), TX + wt + 4, YS[1] + 14, 16, C.teal)
   T(cr, M.DAYS[S.t.wday] .. ', ' .. S.t.day .. ' ' .. M.MONTHS[S.t.month], TX, YS[1] + 34, 13, C.dim)
 
-  -- система
+  -- --- system · система ---
   station(cr, YS[2], 'sys', 'Система')
   T(cr, M.fit(cr, {si.os, (si.os:gsub(' %b()', ''))}, {f = F, s = 12.5}, w - TX - 16), TX, YS[2] + 12, 12.5)
   T(cr, 'ядро ' .. si.kernel, TX, YS[2] + 29, 11, C.dim)
   T(cr, 'в работе ' .. S.uptime, TX, YS[2] + 45, 11, C.dim)
 
-  -- процессор
+  -- --- CPU · процессор ---
   station(cr, YS[3], 'cpu', 'Процессор')
   T(cr, M.fit(cr, {si.cpu, (si.cpu:gsub('%s*%d+%-Core', ''))}, {f = F, s = 12.5}, w - TX - 16), TX, YS[3] + 12, 12.5)
   T(cr, string.format('%d%%  ·  ', math.floor(S.cpu + 0.5)) .. M.ru_num('%.1f', S.freq) .. ' ГГц' ..
     (S.ctemp and string.format('  ·  %d °C', math.floor(S.ctemp + 0.5)) or ''), TX, YS[3] + 29, 11, C.dim)
   bar(cr, YS[3] + 38, S.cpu)
 
-  -- память
+  -- --- memory · память ---
   station(cr, YS[4], 'mem', 'Память')
   T(cr, M.ru_num('%.1f', S.mem_u) .. ' из ' .. M.ru_num('%.1f', S.mem_t) .. ' ГБ', TX, YS[4] + 12, 12.5)
   T(cr, string.format('%d%%', math.floor(S.mem_p + 0.5)), w - 18, YS[4] + 12, 12.5, C.dim, 'r')
   bar(cr, YS[4] + 20, S.mem_p)
 
-  -- видеокарта
+  -- --- GPU · видеокарта ---
   station(cr, YS[5], 'gpu', 'Видеокарта')
   T(cr, S.gpu, TX, YS[5] + 12, 12.5)
   T(cr, (S.gu and (S.gu .. '%') or '—') .. (S.gt and string.format('  ·  %d °C', math.floor(S.gt + 0.5)) or ''),
     w - 18, YS[5] + 12, 12, C.dim, 'r')
   bar(cr, YS[5] + 20, S.gu or 0)
 
-  -- диски
+  -- --- disks · диски ---
   station(cr, YS[6], 'disk', 'Диски')
   for i, d in ipairs(S.disks) do
     local y = YS[6] + 12 + 26 * (i - 1)
@@ -145,7 +149,7 @@ function conky_metro_main()
     bar(cr, y + 7, d.used)
   end
 
-  -- сеть
+  -- --- network · сеть ---
   station(cr, YS[7], 'net', 'Сеть')
   local y = YS[7] + 12
   T(cr, S.ifc or 'нет сети', TX, y, 12)
