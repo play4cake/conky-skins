@@ -1,8 +1,13 @@
--- mx-modulus-clock.conkyrc — тема «MX-Modulus-Clock» из пакета mx-conky-data-themes (MX Linux).
--- Автор: asqwerth (MX Art Team); скрипт clock_conky_110.lua — damo (BunsenLabs).
--- Источник: https://github.com/MX-Linux/mx-conky-data
--- Изменения 2026-12-23 (conky-skins): окно справа сверху под панелью, свой класс окна,
--- пути через ~/.conky/mx-modulus-clock (в clock_conky_110.lua — раскрытие ~ в conky_load_config).
+-- EN: mx-modulus-clock.conkyrc: the "MX-Modulus-Clock" theme from the package mx-conky-data-themes (MX Linux).
+--   Author: asqwerth (MX Art Team); the script clock_conky_110.lua is by damo (BunsenLabs).
+--   Source: https://github.com/MX-Linux/mx-conky-data
+--   Changes 2026-12-23 (conky-skins): the window is at the top right below the panel and has its own class,
+--   paths through ~/.conky/mx-modulus-clock (in clock_conky_110.lua: ~ is expanded in conky_load_config).
+-- RU: mx-modulus-clock.conkyrc: тема «MX-Modulus-Clock» из пакета mx-conky-data-themes (MX Linux).
+--   Автор: asqwerth (MX Art Team); скрипт clock_conky_110.lua: damo (BunsenLabs).
+--   Источник: https://github.com/MX-Linux/mx-conky-data
+--   Изменения 2026-12-23 (conky-skins): окно справа сверху под панелью, свой класс окна,
+--   пути через ~/.conky/mx-modulus-clock (в clock_conky_110.lua: раскрытие ~ в conky_load_config).
 
 -- clock_conky_110
 -- by damo August 2020

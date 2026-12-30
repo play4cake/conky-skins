@@ -1,7 +1,11 @@
--- horizon.lua — скин Conky «Горизонт», 2026-12-23. Свой вариант по мотивам широкой строки
--- с крупным временем (как в теме Gotham): тонкие цифры слева, золотая вертикальная черта,
--- справа день недели, дата и IP/VPN; внизу одна строка показателей. Полупрозрачная лента
--- для читаемости на любых обоях. Шрифт Ubuntu (Thin с обводкой — для цифр). Данные — p4c-data.lua.
+-- EN: horizon.lua: the Conky skin "Horizon", 2026-12-23. Our own version inspired by a wide line
+--   with a large time (as in the Gotham theme): thin digits on the left, a vertical gold line,
+--   on the right the weekday, the date and IP/VPN; one row of readings at the bottom. A translucent band
+--   keeps it readable on any wallpaper. Font Ubuntu (Thin with an outline for the digits). Data: p4c-data.lua.
+-- RU: horizon.lua: скин Conky «Горизонт», 2026-12-23. Свой вариант по мотивам широкой строки
+--   с крупным временем (как в теме Gotham): тонкие цифры слева, золотая вертикальная черта,
+--   справа день недели, дата и IP/VPN; внизу одна строка показателей. Полупрозрачная лента
+--   для читаемости на любых обоях. Шрифт Ubuntu (Thin с обводкой для цифр). Данные: p4c-data.lua.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -35,7 +39,7 @@ function conky_horizon_main()
   if not cr then return end
   local S = M.sample()
 
-  -- лента
+  -- --- band · лента ---
   M.rounded(cr, 0, 0, w, h, 16)
   local g = cairo_pattern_create_linear(0, 0, w, 0)
   cairo_pattern_add_color_stop_rgba(g, 0, 0, 0, 0, 0.42)
@@ -64,7 +68,8 @@ function conky_horizon_main()
   T(cr, (S.ip ~= '' and S.ip or 'нет связи') .. '  ·  ' .. vpn .. '  ·  ' .. os.date('%S') .. ' с', rx, 132, 13,
     k == 'on' and C.sand or C.dim)
 
-  -- строка показателей: подпись золотом, значение светлым, разделители-точки
+  -- EN: row of readings: the label in gold, the value in a light colour, dots as separators
+  -- RU: строка показателей: подпись золотом, значение светлым, разделители-точки
   local items = {
     {'ЦП', string.format('%d%% · %s ГГц', math.floor(S.cpu + 0.5), M.ru_num('%.1f', S.freq)) ..
       (S.ctemp and string.format(' · %d°', math.floor(S.ctemp + 0.5)) or '')},
@@ -80,7 +85,8 @@ function conky_horizon_main()
     end
   end
   line(items, 176)
-  -- вторая строка — свободное место на дисках
+  -- EN: the second row: free space on the disks
+  -- RU: вторая строка: свободное место на дисках
   local disks = {}
   for _, d in ipairs(S.disks) do disks[#disks + 1] = {d.label, M.ru_size(d.free) .. ' своб.'} end
   line(disks, 202)

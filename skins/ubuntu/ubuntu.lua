@@ -1,30 +1,42 @@
--- ubuntu.lua — скин Conky «Ubuntu» (Yaru), 2026-12-23.
--- 2026-12-23: подложка серая, как окна Yaru-dark (#353535 → #2c2c2c → #272727,
--- полупрозрачная), без логотипа, часы ЧЧ:ММ:СС одним шрифтом, кольца меньше. Акцент оранжевый #E95420, шрифт Ubuntu
--- (крупные цифры — Ubuntu Thin с обводкой, на вид как Ubuntu Light). Данные те же, что у p4c-clock: см. p4c-data.lua рядом.
+-- EN: ubuntu.lua: the Conky skin "Ubuntu" (Yaru), 2026-12-23.
+--   2026-12-23: the card is grey like Yaru-dark windows (#353535 → #2c2c2c → #272727, translucent),
+--   no logo, the time HH:MM:SS in one font, smaller rings. Orange accent #E95420, font Ubuntu
+--   (the large digits are Ubuntu Thin with an outline, which looks like Ubuntu Light).
+--   The data is the same as in p4c-clock: see p4c-data.lua next to it.
+-- RU: ubuntu.lua: скин Conky «Ubuntu» (Yaru), 2026-12-23.
+--   2026-12-23: подложка серая, как окна Yaru-dark (#353535 → #2c2c2c → #272727, полупрозрачная),
+--   без логотипа, часы ЧЧ:ММ:СС одним шрифтом, кольца меньше. Акцент оранжевый #E95420, шрифт Ubuntu
+--   (крупные цифры: Ubuntu Thin с обводкой, на вид как Ubuntu Light).
+--   Данные те же, что у p4c-clock: см. p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
 
--- «Ubuntu Light» по имени семейства fontconfig отдаёт Medium (у Ubuntu-M.ttf то же семейство),
--- а у cairo-toy только normal/bold. Поэтому крупные цифры — Ubuntu Thin с обводкой ≈ Light.
+-- EN: For the family name "Ubuntu Light" fontconfig returns Medium (Ubuntu-M.ttf has the same family),
+--   and cairo-toy has only normal/bold. So the large digits are Ubuntu Thin with an outline ≈ Light.
+-- RU: «Ubuntu Light» по имени семейства fontconfig отдаёт Medium (у Ubuntu-M.ttf то же семейство),
+--   а у cairo-toy только normal/bold. Поэтому крупные цифры: Ubuntu Thin с обводкой ≈ Light.
 local F, FL = 'Ubuntu', 'Ubuntu Thin'
 local PAD = 20
 local C = {
-  -- цвета окна Yaru-dark: theme_base_color, theme_bg_color, заголовок окна (wm_bg_a)
+  -- EN: Yaru-dark window colours: theme_base_color, theme_bg_color, window title bar (wm_bg_a)
+  -- RU: цвета окна Yaru-dark: theme_base_color, theme_bg_color, заголовок окна (wm_bg_a)
   dark  = M.hex('#272727'), mid = M.hex('#2C2C2C'), light = M.hex('#353535'),
   orng  = M.hex('#E95420'), white = M.hex('#FFFFFF'), grey = M.hex('#AEA79F'),
   red   = M.hex('#C7162B'), green = M.hex('#0E8420'),
   dim   = {1, 1, 1, 0.62}, track = {1, 1, 1, 0.12}, line = {1, 1, 1, 0.10},
 }
-local ALPHA = 0.84 -- прозрачность подложки: 1 — непрозрачная
-local DY = -10     -- сдвиг всего, что ниже колец (кольца стали меньше)
+local ALPHA = 0.84 -- card opacity: 1 is opaque · непрозрачность подложки: 1 = непрозрачная
+-- EN: shift of everything below the rings (the rings became smaller)
+-- RU: сдвиг всего, что ниже колец (кольца стали меньше)
+local DY = -10
 
 local function T(cr, s, x, y, size, c, al, bold, fam, ls)
   return M.text(cr, s, x, y, {f = fam or F, s = size, c = c, al = al, b = bold, ls = ls})
 end
 
--- тонкий шрифт «утолщённый» обводкой: lw — толщина обводки в px
+-- EN: a thin font "thickened" with an outline: lw is the outline width in px
+-- RU: тонкий шрифт, «утолщённый» обводкой: lw, толщина обводки в px
 local function THIN(cr, s, x, y, size, c, lw)
   M.font(cr, FL, size)
   local w = M.text_w(cr, s)
@@ -38,8 +50,10 @@ local function THIN(cr, s, x, y, size, c, lw)
   return w
 end
 
--- подложка: серый градиент окна Yaru-dark сверху вниз (светлее у «заголовка»), полупрозрачная,
--- рамка как wm_borders_edge у Yaru
+-- EN: card: the grey gradient of a Yaru-dark window from top to bottom (lighter at the "title bar"), translucent,
+--   the frame is like wm_borders_edge in Yaru
+-- RU: подложка: серый градиент окна Yaru-dark сверху вниз (светлее у «заголовка»), полупрозрачная,
+--   рамка как wm_borders_edge у Yaru
 local function card(cr, w, h)
   M.rounded(cr, 0.5, 0.5, w - 1, h - 1, 12)
   local g = cairo_pattern_create_linear(0, 0, 0, h)
@@ -62,7 +76,8 @@ local function divider(cr, w, y)
   cairo_stroke(cr)
 end
 
--- кольцо в стиле Yaru: толстая дорожка, скруглённые концы, число в центре
+-- EN: a ring in the Yaru style: a thick track, round ends, the number in the centre
+-- RU: кольцо в стиле Yaru: толстая дорожка, скруглённые концы, число в центре
 local function ring(cr, cx, cy, r, v, c, title, sub)
   v = math.max(0, math.min(100, v or 0))
   local col = v >= 85 and C.red or c
@@ -114,17 +129,19 @@ function conky_ubuntu_main()
   local H = 500 + DY + 36 * #S.disks
   card(cr, w, H)
 
-  -- шапка: имя машины (без значка), справа время работы
+  -- EN: header: the machine name (no icon), the uptime on the right
+  -- RU: шапка: имя машины (без значка), справа время работы
   T(cr, (S.host:gsub('^desktop%-', '')), PAD, 35, 14, C.white, nil, true)
   T(cr, 'в работе ' .. S.uptime, w - PAD, 35, 12, C.dim, 'r')
 
-  -- часы: ЧЧ:ММ:СС одним светлым Ubuntu Light (секунды тем же шрифтом и размером)
+  -- EN: clock: HH:MM:SS in one light Ubuntu Light (the seconds in the same font and size)
+  -- RU: часы: ЧЧ:ММ:СС одним светлым Ubuntu Light (секунды тем же шрифтом и размером)
   THIN(cr, os.date('%H:%M:%S'), PAD - 3, 108, 60, C.white, 1.9)
   T(cr, M.DAYS[S.t.wday] .. ', ' .. S.t.day .. ' ' .. M.MONTHS[S.t.month], PAD, 138, 15, C.dim)
 
   divider(cr, w, 156)
 
-  -- кольца: процессор и память
+  -- --- rings: CPU and memory · кольца: процессор и память ---
   local cy, r = 208, 36
   ring(cr, w * 0.27, cy, r, S.cpu, C.orng, 'Процессор',
     M.ru_num('%.1f', S.freq) .. ' ГГц' .. (S.ctemp and string.format(' · %d°', math.floor(S.ctemp + 0.5)) or ''))
@@ -133,7 +150,7 @@ function conky_ubuntu_main()
 
   divider(cr, w, 316 + DY)
 
-  -- видеокарта
+  -- --- GPU · видеокарта ---
   local y = 342 + DY
   T(cr, S.gpu, PAD, y, 13, C.white, nil, true)
   local gs = (S.gu and string.format('%d %%', S.gu) or '—') .. '   ' ..
@@ -141,7 +158,8 @@ function conky_ubuntu_main()
   T(cr, gs, w - PAD, y, 13, S.gt and S.gt >= 80 and C.red or C.white, 'r')
   M.bar(cr, PAD, y + 9, w - 2 * PAD, 4, S.gu or 0, C.orng, C.track)
 
-  -- сеть: приём белым, отдача оранжевым, заливка графика оранжевая
+  -- EN: network: download is white, upload is orange, the graph fill is orange
+  -- RU: сеть: приём белым, отдача оранжевым, заливка графика оранжевая
   y = 384 + DY
   local wl = T(cr, 'Сеть', PAD, y, 13, C.white, nil, true)
   T(cr, S.ifc or 'нет сети', PAD + wl + 8, y, 11, C.dim)
@@ -168,7 +186,7 @@ function conky_ubuntu_main()
     cairo_stroke(cr)
   end
 
-  -- IP и VPN-«пилюля»
+  -- --- IP and the VPN "pill" · IP и VPN-«пилюля» ---
   y = 466 + DY
   T(cr, 'IP', PAD, y, 12, C.dim)
   local wip = T(cr, S.ip ~= '' and S.ip or 'нет связи', PAD + 24, y, 12, S.ip ~= '' and C.white or C.red)
@@ -179,7 +197,7 @@ function conky_ubuntu_main()
 
   divider(cr, w, 484 + DY)
 
-  -- диски
+  -- --- disks · диски ---
   for i, d in ipairs(S.disks) do
     y = 476 + DY + 36 * i
     T(cr, d.label, PAD, y, 12, C.white)

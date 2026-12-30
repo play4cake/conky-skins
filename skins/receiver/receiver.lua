@@ -1,10 +1,17 @@
--- receiver.lua — скин Conky «Ресивер», 2026-12-23.
--- Идея: передняя панель старого hi-fi ресивера. Тёмный металл с винтами по углам,
--- янтарный VFD-дисплей (часы, IP, индикаторы ETH/VPN), два стрелочных VU-индикатора
--- с подсветкой (ЦП и ОЗУ), шкала настройки как у радио — стрелки показывают приём и
--- отдачу сети по логарифмической шкале, светодиодные линейки для видеокарты и дисков.
--- Шрифты: Ubuntu Mono (цифры дисплея) и Ubuntu Condensed (гравировка). Без картинок.
--- Данные те же, что у p4c-clock: см. p4c-data.lua рядом.
+-- EN: receiver.lua: the Conky skin "Receiver", 2026-12-23.
+--   The idea: the front panel of an old hi-fi receiver. Dark metal with screws in the corners,
+--   an amber VFD display (clock, IP, ETH/VPN indicators), two backlit needle VU meters
+--   (CPU and RAM), a tuning scale as on a radio: the pointers show network download and
+--   upload on a logarithmic scale, LED bars for the GPU and the disks.
+--   Fonts: Ubuntu Mono (display digits) and Ubuntu Condensed (engraving). No pictures.
+--   The data is the same as in p4c-clock: see p4c-data.lua next to it.
+-- RU: receiver.lua: скин Conky «Ресивер», 2026-12-23.
+--   Идея: передняя панель старого hi-fi ресивера. Тёмный металл с винтами по углам,
+--   янтарный VFD-дисплей (часы, IP, индикаторы ETH/VPN), два стрелочных VU-индикатора
+--   с подсветкой (ЦП и ОЗУ), шкала настройки как у радио: стрелки показывают приём и
+--   отдачу сети по логарифмической шкале, светодиодные линейки для видеокарты и дисков.
+--   Шрифты: Ubuntu Mono (цифры дисплея) и Ubuntu Condensed (гравировка). Без картинок.
+--   Данные те же, что у p4c-clock: см. p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -21,12 +28,14 @@ local C = {
 local function T(cr, s, x, y, size, c, al, bold, fam, ls)
   return M.text(cr, s, x, y, {f = fam or FC, s = size, c = c, al = al, b = bold, ls = ls})
 end
--- гравировка на металле: заглавные с разрядкой и тёмной «канавкой»
+-- EN: engraving on metal: letter-spaced capitals with a dark "groove"
+-- RU: гравировка на металле: заглавные с разрядкой и тёмной «канавкой»
 local function ENG(cr, s, x, y, al, c)
   return M.text(cr, M.upper(s), x, y, {f = FC, s = 10.5, c = c or C.engrave, al = al, ls = 1.6, sh = 0.8})
 end
 
--- янтарное свечение VFD: контур текста широким полупрозрачным штрихом, затем сам текст
+-- EN: amber VFD glow: the text outline in a wide translucent stroke, then the text itself
+-- RU: янтарное свечение VFD: контур текста широким полупрозрачным штрихом, затем сам текст
 local function glow(cr, s, x, y, size, c, al, bold)
   M.font(cr, FM, size, bold)
   local w = M.text_w(cr, s)
@@ -56,7 +65,8 @@ local function screw(cr, x, y)
   cairo_stroke(cr)
 end
 
--- корпус: тёмный «шлифованный» металл (тонкие горизонтальные штрихи), фаска сверху
+-- EN: body: dark "brushed" metal (thin horizontal strokes), a bevel at the top
+-- RU: корпус: тёмный «шлифованный» металл (тонкие горизонтальные штрихи), фаска сверху
 local function chassis(cr, w, h)
   M.rounded(cr, 0.5, 0.5, w - 1, h - 1, 10)
   local g = cairo_pattern_create_linear(0, 0, 0, h)
@@ -88,7 +98,8 @@ local function chassis(cr, w, h)
   screw(cr, 9, 9); screw(cr, w - 9, 9); screw(cr, 9, h - 9); screw(cr, w - 9, h - 9)
 end
 
--- утопленное тёмное стекло (дисплей, шкала) с внутренней тенью сверху
+-- EN: recessed dark glass (display, scale) with an inner shadow at the top
+-- RU: утопленное тёмное стекло (дисплей, шкала) с внутренней тенью сверху
 local function glass(cr, x, y, w, h, r)
   M.rounded(cr, x, y, w, h, r)
   M.rgba(cr, C.glass, 1)
@@ -106,7 +117,8 @@ local function glass(cr, x, y, w, h, r)
   cairo_stroke(cr)
 end
 
--- индикатор дисплея: горит — янтарный, нет — едва видный
+-- EN: a display indicator: amber when on, barely visible when off
+-- RU: индикатор дисплея: горит янтарным, выключенный едва видный
 local function annun(cr, s, x, y, on, c)
   local col = on and (c or C.amber) or C.amber_d
   M.font(cr, FM, 11, true)
@@ -119,7 +131,8 @@ local function annun(cr, s, x, y, on, c)
   return w + 8
 end
 
--- стрелочный VU-индикатор: подсвеченная кремовая шкала, ось ниже окна, красная зона 85–100
+-- EN: a needle VU meter: a backlit cream scale, the axis is below the window, the red zone is 85–100
+-- RU: стрелочный VU-индикатор: подсвеченная кремовая шкала, ось ниже окна, красная зона 85–100
 local function vu(cr, x, y, w, h, v, label)
   v = math.max(0, math.min(100, v or 0))
   M.rounded(cr, x, y, w, h, 5)
@@ -158,7 +171,7 @@ local function vu(cr, x, y, w, h, v, label)
     end
   end
   T(cr, label, x + w / 2, y + h - 9, 13, C.ink, 'c', true)
-  -- стрелка с тенью
+  -- --- needle with a shadow · стрелка с тенью ---
   local a = ang(v)
   cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND)
   cairo_set_line_width(cr, 1.6)
@@ -172,7 +185,8 @@ local function vu(cr, x, y, w, h, v, label)
   cairo_stroke(cr)
   cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT)
   cairo_restore(cr)
-  -- стекло: блик по верху и тёмная рамка
+  -- EN: glass: a highlight at the top and a dark frame
+  -- RU: стекло: блик по верху и тёмная рамка
   M.rounded(cr, x, y, w, h * 0.45, 5)
   g = cairo_pattern_create_linear(0, y, 0, y + h * 0.45)
   cairo_pattern_add_color_stop_rgba(g, 0, 1, 1, 1, 0.22)
@@ -186,7 +200,8 @@ local function vu(cr, x, y, w, h, v, label)
   cairo_stroke(cr)
 end
 
--- светодиодная линейка: n сегментов, горит по p %, верхние сегменты красные
+-- EN: an LED bar: n segments, p % of them lit, the upper segments are red
+-- RU: светодиодная линейка: n сегментов, горит по p %, верхние сегменты красные
 local function leds(cr, x, y, w, h, p, n, red_from)
   local sw = w / n
   local lit = math.floor((p or 0) / 100 * n + 0.5)
@@ -200,7 +215,8 @@ local function leds(cr, x, y, w, h, p, n, red_from)
   end
 end
 
--- шкала настройки: логарифм от 1 КБ/с до 100 МБ/с; красная стрелка — приём, янтарная — отдача
+-- EN: tuning scale: logarithmic from 1 KB/s to 100 MB/s; the red pointer is download, the amber one is upload
+-- RU: шкала настройки: логарифм от 1 КБ/с до 100 МБ/с; красная стрелка: приём, янтарная: отдача
 local function tuner(cr, x, y, w, h, down, up)
   glass(cr, x, y, w, h, 4)
   local x0, x1 = x + 14, x + w - 14
@@ -217,7 +233,8 @@ local function tuner(cr, x, y, w, h, down, up)
   for _, m in ipairs(marks) do
     M.text(cr, m[2], pos(m[1]), y + 13, {f = FC, s = 9, c = C.amber, a = 0.6, al = 'c'})
   end
-  -- отдача: короткая янтарная, приём: длинная красная со свечением
+  -- EN: upload: short and amber, download: long and red with a glow
+  -- RU: отдача: короткая янтарная, приём: длинная красная со свечением
   local pu = pos(up)
   cairo_rectangle(cr, pu - 1, y + h - 16, 2, 13)
   M.rgba(cr, C.amber, 0.95)
@@ -239,11 +256,12 @@ function conky_receiver_main()
   local H = 370 + 34 * nd
   chassis(cr, w, H)
 
-  -- надписи на панели
+  -- --- labels on the panel · надписи на панели ---
   ENG(cr, (S.host:gsub('^desktop%-', '')), P + 8, 22)
   ENG(cr, 'стерео-монитор · P4C', w - P - 8, 22, 'r')
 
-  -- VFD-дисплей: часы, дата, IP и индикаторы
+  -- EN: VFD display: clock, date, IP and indicators
+  -- RU: VFD-дисплей: часы, дата, IP и индикаторы
   local dx, dy, dw, dh = P, 32, w - 2 * P, 86
   glass(cr, dx, dy, dw, dh, 5)
   local wt = glow(cr, os.date('%H:%M'), dx + 14, dy + 50, 46, C.amber, nil, true)
@@ -253,7 +271,8 @@ function conky_receiver_main()
   local k = S.vpn_kind
   local wip = M.text(cr, S.ip ~= '' and S.ip or '---.---.---.---', dx + 14, dy + 74, {f = FM, s = 12, b = true, c = C.amber, a = 0.85})
   local ax = dx + dw - 14
-  -- место под выход VPN: дисплей минус IP и два индикатора (~ 40 + 40 px)
+  -- EN: room for the VPN exit: the display minus the IP and two indicators (~ 40 + 40 px)
+  -- RU: место под выход VPN: дисплей минус IP и два индикатора (~ 40 + 40 px)
   local ex = k == 'on' and M.fit(cr, S.vpn_alts, {f = FM, s = 11, b = true}, dw - 28 - wip - 96, M.upper) or nil
   if ex then
     M.font(cr, FM, 11, true)
@@ -270,7 +289,7 @@ function conky_receiver_main()
   ax = ax - (M.text_w(cr, an) + 8) - 6
   annun(cr, an, ax, dy + 74, S.ifc ~= nil)
 
-  -- VU-индикаторы: ЦП и ОЗУ
+  -- --- VU meters: CPU and RAM · VU-индикаторы: ЦП и ОЗУ ---
   local vy, vw, vh = 132, (w - 2 * P - 12) / 2, 92
   vu(cr, P, vy, vw, vh, S.cpu, 'ЦП')
   vu(cr, P + vw + 12, vy, vw, vh, S.mem_p, 'ОЗУ')
@@ -279,21 +298,21 @@ function conky_receiver_main()
   ENG(cr, string.format('%d %% · ', math.floor(S.mem_p + 0.5)) .. M.ru_num('%.1f', S.mem_u) .. ' из ' ..
     M.ru_num('%.0f', S.mem_t) .. ' ГБ', P + vw * 1.5 + 12, vy + vh + 18, 'c')
 
-  -- сеть: шкала настройки
+  -- --- network: tuning scale · сеть: шкала настройки ---
   local y = vy + vh + 44
   ENG(cr, 'сеть · ' .. (S.ifc or 'нет'), P, y)
   local wu = M.arrow_text(cr, '▲', M.speed(S.up), w - P, y, {f = FC, s = 11.5, c = C.amber, ac = C.amber})
   M.arrow_text(cr, '▼', M.speed(S.down), w - P - wu - 12, y, {f = FC, s = 11.5, c = C.cream, ac = C.red})
   tuner(cr, P, y + 8, w - 2 * P, 34, S.down, S.up)
 
-  -- видеокарта
+  -- --- GPU · видеокарта ---
   y = y + 66
   ENG(cr, S.gpu, P, y)
   T(cr, (S.gu and string.format('%d %%', S.gu) or '—') .. '  ·  ' .. (S.gt and string.format('%d °C', math.floor(S.gt + 0.5)) or '—'),
     w - P, y, 11.5, S.gt and S.gt >= 80 and C.red or C.cream, 'r')
   leds(cr, P, y + 7, w - 2 * P, 7, S.gu or 0, 30, 85)
 
-  -- диски: линейки занятого места
+  -- --- disks: bars of the used space · диски: линейки занятого места ---
   for i, d in ipairs(S.disks) do
     local yy = y + 34 * i
     ENG(cr, d.label, P, yy)

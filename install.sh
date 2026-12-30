@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# install.sh — ставит скин Conky из этого репозитория в ~/.conky/<скин>/ и запускает его. Без root.
-#   ./install.sh                  — список скинов
-#   ./install.sh <скин>           — скопировать и запустить (прежний conky этого скина перезапускается)
-#   ./install.sh <скин> --no-start — только скопировать
-#   ./install.sh <скин> --stop    — остановить conky этого скина
-# Пути в конфигах через ~ (conky раскрывает его в lua_load и image сам), поэтому правка не нужна.
-# Шрифты из папки fonts/ скина (есть у тем MX) кладутся в ~/.local/share/fonts/conky-skins/<скин>/.
-# Автозапуск не настраивается: добавьте команду из вывода в автозапуск сеанса.
+# EN: install.sh: puts a Conky skin from this repository into ~/.conky/<skin>/ and starts it. No root.
+#   ./install.sh                    list of skins
+#   ./install.sh <skin>             copy and start (a running conky of this skin is restarted)
+#   ./install.sh <skin> --no-start  only copy
+#   ./install.sh <skin> --stop      stop the conky of this skin
+#   The configs use paths with ~ (conky expands it in lua_load and image itself), so no editing is needed.
+#   Fonts from the fonts/ folder of a skin (the MX themes have one) go to ~/.local/share/fonts/conky-skins/<skin>/.
+#   Autostart is not set up: add the command from the output to the autostart of your session.
+# RU: install.sh: ставит скин Conky из этого репозитория в ~/.conky/<скин>/ и запускает его. Без root.
+#   ./install.sh                    список скинов
+#   ./install.sh <скин>             скопировать и запустить (прежний conky этого скина перезапускается)
+#   ./install.sh <скин> --no-start  только скопировать
+#   ./install.sh <скин> --stop      остановить conky этого скина
+#   Пути в конфигах через ~ (conky раскрывает его в lua_load и image сам), поэтому правка не нужна.
+#   Шрифты из папки fonts/ скина (есть у тем MX) кладутся в ~/.local/share/fonts/conky-skins/<скин>/.
+#   Автозапуск не настраивается: добавьте команду из вывода в автозапуск сеанса.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -37,10 +45,12 @@ command -v conky >/dev/null || { echo "conky не найден: поставьт
 
 mkdir -p "$dst"
 cp -r "$src"/. "$dst"/
-# общая часть (чтение данных) нужна скинам, которые подключают p4c-data.lua
+# EN: the shared part (reading the data) is needed by the skins that load p4c-data.lua
+# RU: общая часть (чтение данных) нужна скинам, которые подключают p4c-data.lua
 if [ -f "$src/$name.lua" ] && grep -q "p4c-data.lua" "$src/$name.lua"; then cp skins/common/p4c-data.lua "$dst"/; fi
 echo "скопировано в $dst"
-# шрифты, которые идут с темой (у тем MX), — в ~/.local/share/fonts/conky-skins/<скин>/
+# EN: fonts that come with a theme (the MX themes) go to ~/.local/share/fonts/conky-skins/<skin>/
+# RU: шрифты, которые идут с темой (у тем MX), кладутся в ~/.local/share/fonts/conky-skins/<скин>/
 if [ -d "$src/fonts" ]; then
   fdir=${XDG_DATA_HOME:-$HOME/.local/share}/fonts/conky-skins/$name
   mkdir -p "$fdir"

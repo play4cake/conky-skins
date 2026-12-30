@@ -15,7 +15,8 @@ pcall(function() require('cairo_xlib') end)
 -- called by "lua_startup_hook" in conky
 -- "config" = /path/to/config file (set in conky)
 function conky_load_config (config)
-    -- 2026-12-23 (conky-skins): ~ в пути к файлу настроек раскрываем сами, Lua этого не делает
+    -- EN: 2026-12-23 (conky-skins): ~ in the path to the settings file is expanded here, Lua does not do it
+    -- RU: 2026-12-23 (conky-skins): ~ в пути к файлу настроек раскрываем сами, Lua этого не делает
     config = config:gsub('^~', os.getenv('HOME') or '~')
     if file_exists(config) then
         -- get clock settings from external config file

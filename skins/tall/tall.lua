@@ -1,7 +1,11 @@
--- tall.lua — скин Conky «Высокие цифры», 2026-12-23. Свой вариант по мотивам вытянутых
--- цифр (как в теме Semplice): время узким Ubuntu Condensed, растянутым по высоте в 2,6 раза,
--- двоеточие красным; день недели тоже вытянут; ниже — тонкие шкалы ЦП/ОЗУ/ГП и дисков.
--- Без подложки, с тенью. Данные — p4c-data.lua рядом.
+-- EN: tall.lua: the Conky skin "Tall digits", 2026-12-23. Our own version inspired by stretched
+--   digits (as in the Semplice theme): the time in the narrow Ubuntu Condensed, stretched 2.6 times in height,
+--   a red colon; the weekday is stretched too; below them thin CPU/RAM/GPU and disk bars.
+--   No card, with a shadow. Data: p4c-data.lua next to it.
+-- RU: tall.lua: скин Conky «Высокие цифры», 2026-12-23. Свой вариант по мотивам вытянутых
+--   цифр (как в теме Semplice): время узким Ubuntu Condensed, растянутым по высоте в 2,6 раза,
+--   двоеточие красным; день недели тоже вытянут; ниже тонкие шкалы ЦП/ОЗУ/ГП и дисков.
+--   Без подложки, с тенью. Данные: p4c-data.lua рядом.
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*/)') or './'
 local M = dofile(DIR .. 'p4c-data.lua')
@@ -9,7 +13,8 @@ local M = dofile(DIR .. 'p4c-data.lua')
 local F = 'Ubuntu Condensed'
 local C = {pale = M.hex('#dfe2e0'), red = M.hex('#e05a5a'), grey = M.hex('#a7aba9'), track = {1, 1, 1, 0.15}}
 
--- текст, растянутый по вертикали в k раз; y — базовая линия после растяжения
+-- EN: text stretched vertically k times; y is the baseline after stretching
+-- RU: текст, растянутый по вертикали в k раз; y: базовая линия после растяжения
 local function stretched(cr, s, x, y, size, k, c, al)
   M.font(cr, F, size)
   local w = M.text_w(cr, s)

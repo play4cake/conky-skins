@@ -1,8 +1,12 @@
--- p4c-clock.conkyrc — скин «p4c-clock» (2026-12-23, Tokyo Night), всё рисует p4c-clock.lua рядом.
--- Всё рисует p4c-clock.lua; здесь только окно: справа сверху, под верхней панелью (32 px).
+-- EN: p4c-clock.conkyrc: the "p4c-clock" skin (2026-12-23, Tokyo Night), everything is drawn by p4c-clock.lua next to it.
+--   Only the window is set here: at the top right, below the top panel (32 px).
+-- RU: p4c-clock.conkyrc: скин «p4c-clock» (2026-12-23, Tokyo Night), всё рисует p4c-clock.lua рядом.
+--   Здесь только окно: справа сверху, под верхней панелью (32 px).
 
 conky.config = {
-  background = false,          -- не уходить в фон: так conky живёт и под systemd-run, и из автозапуска
+  -- EN: do not go to the background: conky then works both under systemd-run and from autostart
+  -- RU: не уходить в фон: так conky живёт и под systemd-run, и из автозапуска
+  background = false,
   update_interval = 1,
   double_buffer = true,
   no_buffers = true,
@@ -26,12 +30,14 @@ conky.config = {
 
   minimum_width = 300,
   maximum_width = 300,
-  minimum_height = 636,        -- 442 + D из p4c-clock.lua (часы R = 74, строка IP/VPN) + 30 на третью строку дисков
+  -- EN: 442 + D from p4c-clock.lua (clock R = 74, IP/VPN row) + 30 for the third disk row
+  -- RU: 442 + D из p4c-clock.lua (часы R = 74, строка IP/VPN) + 30 на третью строку дисков
+  minimum_height = 636,
   alignment = 'top_right',
   gap_x = 40,
   gap_y = 56,
 
-  lua_load = '~/.conky/p4c-clock/p4c-clock.lua',   -- ~ conky раскрывает сам
+  lua_load = '~/.conky/p4c-clock/p4c-clock.lua',   -- conky expands ~ itself · ~ conky раскрывает сам
   lua_draw_hook_pre = 'vista_main',
 };
 
