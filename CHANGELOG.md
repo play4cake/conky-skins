@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- CI: ShellCheck, Lua syntax, `install.sh` for every skin, a search for secrets. Dependabot keeps the GitHub Actions up to date.
 - README: a table of contents for both languages; documentation only.
 
 ## 1.0.0 — 2026-12-30
