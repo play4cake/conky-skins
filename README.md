@@ -1,6 +1,7 @@
 <p align="center"><img src="docs/banner.png" alt="conky-skins: desktop widgets drawn with Lua and cairo; real previews of neon, receiver, deco and horizon" width="100%"></p>
 
 <p align="center">
+  <a href="https://github.com/play4cake/conky-skins/releases"><img src="https://img.shields.io/github/v/release/play4cake/conky-skins?style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/conky-skins?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
   <img src="docs/badges/skins.svg" alt="21 skins">
   <img src="docs/badges/conky.svg" alt="Conky">
@@ -104,6 +105,16 @@ The changes are listed at the top of each `.conkyrc`, the author and license in 
 ## 🚀 Install
 
 You need `conky-all` (Conky with Lua and cairo) and the fonts from the table. No root.
+
+Get the repository:
+
+```sh
+git clone https://github.com/play4cake/conky-skins.git
+cd conky-skins
+```
+
+Or unpack `conky-skins-<version>.zip` from the [latest release](https://github.com/play4cake/conky-skins/releases/latest): it has the skins
+and the installer, without the pictures.
 
 List the skins:
 
@@ -268,6 +279,16 @@ LGPL v3 or later»). Они переименованы в `mx-*` и подогн
 ## 🚀 Установка
 
 Нужен `conky-all` (Conky с Lua и cairo) и шрифты из таблицы. Root не нужен.
+
+Скачайте репозиторий:
+
+```sh
+git clone https://github.com/play4cake/conky-skins.git
+cd conky-skins
+```
+
+Или распакуйте `conky-skins-<версия>.zip` из [последнего релиза](https://github.com/play4cake/conky-skins/releases/latest): в нём скины и
+установщик, без картинок.
 
 Список скинов:
 
