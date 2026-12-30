@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/banner.png" alt="conky-skins: desktop widgets drawn with Lua and cairo; real previews of neon, receiver, deco and horizon" width="100%"></p>
 
+<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
+
 <p align="center">
   <a href="https://github.com/play4cake/conky-skins/releases"><img src="https://img.shields.io/github/v/release/play4cake/conky-skins?style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/conky-skins?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
@@ -10,7 +12,20 @@
   <img src="docs/badges/no-root.svg" alt="No root needed">
 </p>
 
-<p align="center"><a href="#previews">🖼️ Previews · Превью</a> · <a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
+<a id="contents"></a>
+
+## 📖 Contents · Содержание
+
+| 🇬🇧 English | 🇷🇺 Русский |
+| --- | --- |
+| [🖼️ Previews](#previews) | [🖼️ Превью](#previews) |
+| [🎨 Original skins (MIT)](#en-skins) | [🎨 Свои скины (MIT)](#ru-skins) |
+| [🐧 MX Linux themes (LGPL-3+)](#en-mx) | [🐧 Темы MX Linux (LGPL-3+)](#ru-mx) |
+| [🚀 Install](#en-install) | [🚀 Установка](#ru-install) |
+| [📊 Data (original skins)](#en-data) | [📊 Данные (свои скины)](#ru-data) |
+| [🎭 Demo mode](#en-demo) | [🎭 Демо-режим](#ru-demo) |
+| [📝 Notes](#en-notes) | [📝 Заметки](#ru-notes) |
+| [📄 License](#en-license) | [📄 Лицензия](#ru-license) |
 
 <a id="previews"></a>
 ## 🖼️ Previews · Превью
