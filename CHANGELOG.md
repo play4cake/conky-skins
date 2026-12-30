@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: a table of contents for both languages; documentation only.
+
 ## 1.0.0 — 2026-12-30
 
 First release.
