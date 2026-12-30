@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/play4cake/conky-skins/releases"><img src="https://img.shields.io/github/v/release/play4cake/conky-skins?style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
+  <a href="https://github.com/play4cake/conky-skins/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/conky-skins/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=231b4a" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/conky-skins?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
   <img src="docs/badges/skins.svg" alt="21 skins">
   <img src="docs/badges/conky.svg" alt="Conky">

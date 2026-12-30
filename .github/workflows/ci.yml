@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y lua5.4
+      - name: ShellCheck
+        run: shellcheck -S warning install.sh tools/*.sh
+      - name: Lua syntax of the skins and their configs
+        run: git ls-files -z '*.lua' '*.conkyrc' | xargs -0 -n1 luac5.4 -p
+      - name: install.sh copies every skin
+        run: bash tests/install.sh
+      - name: Secrets audit
+        run: bash tools/audit.sh
